@@ -1,234 +1,49 @@
-<p align="center">
-  <img src="docs/images/icon.png" width="128" height="128" alt="SuckMyDisk icon">
-</p>
+# SuckMyDisk Windows
 
-<h1 align="center">SuckMyDisk</h1>
+Windows 上的只读磁盘空间分析工具。按文件夹或整卷扫描，查看大文件、项目产物、开发缓存和模型占用。程序不会移动或删除扫描对象。
 
-<p align="center">
-  A fast, honest disk-space tool for macOS.<br>
-  It recognizes projects, render frames, dev caches, local models and apps, and tells you what can safely go.
-</p>
+**[下载 Windows x64 便携版](https://github.com/Arukasaeled/suck-my-disk-windows/releases/latest/download/SuckMyDisk-Windows-x64.zip)** · [版本说明](https://github.com/Arukasaeled/suck-my-disk-windows/releases) · [反馈 Windows 问题](https://github.com/Arukasaeled/suck-my-disk-windows/issues)
 
-<p align="center">
-  <b>English</b> · <a href="README.zh-CN.md">简体中文</a>
-</p>
+本项目从 [kadaliao/suck-my-disk](https://github.com/kadaliao/suck-my-disk) 派生，Windows 版采用 C# 和 WPF 独立实现与维护。macOS 用户请前往上游仓库。
 
-<p align="center">
-  <a href="https://github.com/kadaliao/suck-my-disk/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/kadaliao/suck-my-disk"></a>
-  <img alt="macOS 15 or later" src="https://img.shields.io/badge/macOS-15%2B-blue">
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/kadaliao/suck-my-disk"></a>
-</p>
+## 直接运行（Windows x64）
 
----
+解压 `SuckMyDisk-Windows-x64.zip`，双击 `SuckMyDisk.Windows.exe`。发布包自带 .NET 运行时，首次启动时会将 WPF 原生组件提取到当前用户可写的临时目录。无需安装 SDK 或以管理员身份运行。
 
-Disks of people who build things with AI fill up fast: `node_modules` and `.venv`
-in every experiment, Rust `target` folders, thousands of rendered video frames,
-uv / npm / Homebrew caches, Ollama and Hugging Face models. A folder-size tool
-shows you *where* the bytes are. SuckMyDisk tells you *what* they are, whether
-they can be rebuilt, how much deleting them really frees, and how to get them
-back.
+启动后不会自动扫描。建议先在“概览”选择一个文件夹，点击“开始扫描”。“全盘扫描”会扫描右上角所选的整个卷。按 Esc 可以取消扫描，已读取的部分结果可以继续查看，取消不会写入时间线。
 
-![SuckMyDisk overview: free space, a capacity bar by kind, and how much can safely be freed](docs/images/en/overview.png)
+## 目前包含
 
-## Highlights
+- WPF 浅色侧栏界面：选择本地固定/可移动磁盘上的具体文件夹后手动扫描；支持取消、按类别筛选、按名称/路径搜索、按大小排序、双击或按钮在资源管理器中定位。界面信息架构参考上游 macOS 版本，Windows 版保留独立实现。
+- 侧栏的“全盘”按钮允许明确选择一个固定/可移动卷，执行只读的全卷扫描并显示直接子项的分层空间地图。双击目录可继续进入，双击文件可在资源管理器中查看。它使用逻辑文件大小，不能代表 NTFS 实际分配量。
+- “时间线”保存成功全盘扫描的每日快照，显示类别堆叠柱、扫描逻辑大小和卷可用空间变化。每个卷每天最多一条记录，数据保存在 %LOCALAPPDATA%\\SuckMyDisk.Windows\\space-timeline.json。它是手动采样，不是 macOS FSEvents 实时索引。
+- 扫描结果展示扫描到的文件数、逻辑字节总量、识别结果、跳过项目数，以及候选项的路径/更新时间/说明。
+- 候选类型：单个大文件（≥512 MiB）、项目目录中的常见依赖或构建目录、直接选择的 `bin`/`obj` 等项目输出目录、少数明确命名的开发缓存与模型目录、同目录下按编号命名的疑似渲染帧序列。
+- 识别只是名称/路径启发式，不等于“可安全清理”。程序只读取目录项及文件元数据，不读取文件内容；此版本不移动、不删除任何内容，也不自动选中候选项。
 
-- **Recognizes things, not folders.** Projects and their build output, render
-  frames whose final video already exists, developer caches, local models,
-  installed apps, app data and system space each get their own list.
-- **Knows when you last worked on something.** Activity comes from Claude Code,
-  Codex and shell history, not just file dates. Projects untouched for 30 days
-  count as asleep.
-- **Honest numbers.** APFS clones and hard links are counted once. If a `.venv`
-  is a clone of the uv cache, deleting it alone frees nothing, and SuckMyDisk
-  says so instead of promising space you won't get.
-- **Safe by default.** Rebuildable things are deleted with a restore command in
-  the journal; your own files go to the Trash. iCloud, Photos, `.git`,
-  git-tracked files and anything a running program uses are never touched,
-  and anything still changing in the last 7 days is not ticked by default.
-- **Live.** After the first scan the index follows the disk through FSEvents.
-  Reopening the app catches up in about a second instead of rescanning.
-- **Uninstalls apps, or just clears their caches.** Every installed app is
-  listed with the data it keeps in your Library. Uninstall one and the app and
-  its data go to the Trash together; or keep the app and delete only the
-  caches it rebuilds. Running apps are left alone.
-- **External disks too.** Each connected disk gets its own page: the projects
-  and render frames on it, a map, and its own Clean Up.
-- **App and command line.** `smd` shares the engine and the index with the app,
-  and prints JSON for scripts and coding agents.
-- **Local only.** Nothing about your disk leaves the Mac: no telemetry, no
-  account. The one network request is the daily update check with GitHub,
-  which you can turn off.
-- **Chinese and English**, following the system language or your pick in Settings, with light and dark appearance.
+## 保护边界与限制
 
-## What it finds
+- 普通“开始扫描”只扫描用户显式选定的一个本地文件夹，继续拒绝整盘根。侧栏“全盘”是单独的卷扫描入口，仍拒绝 Windows/Program Files/ProgramData 等保护目录、版本控制元数据，以及经过 junction/符号链接等重解析点的路径。
+- 对根目录、每个待处理子目录和子目录条目读取句柄身份及最终路径，并限制在选定范围内；待处理目录还会与入栈时的文件身份比较。文件属性、逻辑长度和修改时间直接来自已验证目录句柄的原生批量枚举，避免为每个文件另开句柄。遇到重解析点与离线云文件占位会跳过；普通访问错误会计入跳过数。
+- 目录项和文件元数据来自已验证的父目录句柄，父目录路径被替换不会重定向枚举。子目录会按路径重新打开以检查最终路径。并发改名或文件变化仍可能让显示路径与枚举元数据不一致，或造成条目遗漏和跳过；这不是无竞态的安全边界。请勿把它用于系统文件审计或自动清理。
+- 取消在扫描循环及条目间检查；正在等待的同步文件系统调用本身不能由取消令牌中断，取消会在该调用结束后生效。
+- 只读计算使用文件逻辑长度，不声称是 NTFS 实际分配量或可释放空间；硬链接、压缩、稀疏文件、云占位和共享数据都会使两者不同。候选项目可能包含仍在使用或需要保留的文件，须由用户自行审阅。
+- 此版本没有安装应用/AppData 归属分析、浏览器缓存处理、后台实时索引、CLI 或管理员权限功能。规则不能识别所有缓存或渲染格式。
 
-| Section | Examples | What happens when you clean it |
-| --- | --- | --- |
-| Projects | `node_modules`, `.venv`, `target`, `.build`, `.next`, `dist`, .NET `bin` / `obj` in git-ignored folders | Deleted; source and git stay. A restore command (`pnpm install`, `uv sync`, `cargo build`…) is recorded. |
-| Media | Rendered frame folders (`00001.png`…) | Deleted only when the matching final video is found; otherwise moved to the Trash. |
-| Dev caches | uv, npm, pnpm, bun, Yarn, pip, Homebrew, Cargo, NuGet, Xcode DerivedData, iOS Simulators, Docker build cache | The tool's own cleanup command when there is one (`uv cache prune`, `brew cleanup`…), otherwise deleted. |
-| Models | Ollama, Hugging Face, ModelScope, LM Studio | `ollama rm`, `hf cache rm`, or Trash. Nothing preselected. |
-| Large files | Installers, disk images and VMs, videos, archives, model weights, apps outside Applications, that no other section lists | Moved to the Trash. Nothing preselected; files git tracks are left out. |
-| Apps | Every app in Applications, with its folders in `~/Library` (Application Support, Caches, Containers, Preferences…) | **Uninstall**: the app and its data go to the Trash. **Caches**: caches, logs and window state are deleted; the app and your data stay. Nothing preselected; skipped while the app runs. |
-| App data | WeChat, Chrome, Lark, Notion, iPhone backups… | Never deleted. You get instructions for cleaning inside the app. |
-| Browsers (Privacy) | History, download list, cookies, form entries, last session and cache of Chrome, Edge, Brave, Arc, Firefox and other Chromium and Firefox browsers; Safari's cache | Records erased from the browser's own databases, caches deleted. Never preselected; skipped while the browser is open. Safari's history: instructions only. |
+## 从源码构建
 
-| | |
-| --- | --- |
-| ![Projects: dependencies and build output of projects you stopped working on](docs/images/en/projects.png) | ![Clean Up: every item grouped by what will happen to it](docs/images/en/clean-up.png) |
-| ![Apps: each app with its data, to uninstall or clear caches](docs/images/en/apps.png) | ![Whole Disk: a treemap colored by kind](docs/images/en/whole-disk.png) |
+在安装了 .NET 10 SDK 的 Windows 开发机上运行以下命令。发布目录为 `release\portable-win-x64`，包含程序、说明和许可证。
 
-<sub>Screenshots use demo mode (`--demo`), with made-up projects and sizes.</sub>
-
-## Requirements
-
-- macOS 15 (Sequoia) or later, Apple silicon or Intel. Liquid Glass needs
-  macOS 26; macOS 15 gets standard materials and buttons. Versions up to
-  0.10.2 need macOS 26.
-- Full Disk Access is recommended for complete numbers (see below).
-
-## Install
-
-**Homebrew.**
-
-```sh
-brew install --cask kadaliao/tap/suck-my-disk
+```powershell
+dotnet build .\SuckMyDisk.Windows.csproj -c Release
+dotnet run --project .\SuckMyDisk.Windows.csproj
+dotnet publish .\SuckMyDisk.Windows.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o .\release\portable-win-x64
 ```
 
-The app comes with `smd`, its command line, and Homebrew puts it on your
-`PATH`. The app still updates itself, and `smd` with it, so `brew upgrade`
-skips it unless you add `--greedy`.
+## 上游同步
 
-**App.** Download `SuckMyDisk-<version>.dmg` from
-[Releases](https://github.com/kadaliao/suck-my-disk/releases/latest), open it,
-and drag SuckMyDisk into Applications. (The same app is also there as a
-`.zip`.) Builds are signed with a Developer ID and notarized by Apple, so they
-open without a warning. From 0.5.0 on, the app keeps itself up to date from the
-same page (see [Updating SuckMyDisk](docs/user-guide.md#updating-suckmydisk)).
-`smd` is inside the app: to use it in Terminal, open **Settings** (⌘,) and
-click **Install** under **Command Line**. That links `/usr/local/bin/smd` to
-the app's copy and takes an administrator password once.
+本次对照上游仓库的 `v0.13.0`（commit `6b2e570cccd0c0a77d921b58cae94759d07af07d`）。该版本加入 .NET `bin` / `obj` 产物和 NuGet 缓存识别。Windows 版本相应识别 `.csproj`、`.fsproj`、`.vbproj` 项目标记，并补充常见的 `NuGet\v3-cache` 路径；`.nuget\packages` 已由现有规则覆盖。
 
-**Command line only.** Without the app, `brew install kadaliao/tap/smd`, or
-download `smd-<version>-macos.zip` from the same page and put `smd` somewhere
-on your `PATH`:
+上游的 NuGet 清理会查询 `dotnet` 当前配置的目录，并检查 Git 忽略和跟踪状态。本程序仍是只读审阅器，会识别当前进程环境中的 `NUGET_PACKAGES` 和 `NUGET_HTTP_CACHE_PATH`，同时按常见路径和名称提示候选项，不判断文件是否由 Git 跟踪，也不会认定候选项可安全删除。上游其余原生扫描、SwiftUI、APFS、FSEvents、应用/浏览器管理和清理执行功能依赖 macOS，不能直接合入这个独立 Windows 实现。
 
-```sh
-unzip smd-*-macos.zip
-mkdir -p ~/.local/bin && mv smd ~/.local/bin/
-smd help
-```
-
-This copy doesn't update with the app (`brew upgrade smd` updates Homebrew's).
-If you install the app later, remove it and use the app's.
-
-`SHA256SUMS` on the release page lists checksums for every download.
-
-## Quick start
-
-1. **Open SuckMyDisk.** The first run scans the whole disk, which takes about
-   half a minute to a minute. After that it follows the disk live.
-2. **Grant Full Disk Access** (System Settings → Privacy & Security → Full Disk
-   Access → add SuckMyDisk). Without it, Desktop, Documents, Downloads, iCloud
-   Drive, photo and music libraries, other apps' data and external disks are
-   left out instead of macOS asking about each one. The overview shows a banner with a button that
-   opens the right settings page.
-3. **Read the overview.** "You can safely free" is the total of the
-   preselected items: only things that can be rebuilt or that a tool cleans
-   itself.
-4. **Click Clean Up**, review the list (grouped into *delete*, *run the tool's
-   cleanup* and *move to Trash*), and confirm.
-5. **Decide on the rest.** Open Projects, Dev caches, Models or Apps in the
-   sidebar, tick what you don't need, and use the Clean Up bar at the bottom.
-
-From the terminal:
-
-```sh
-smd things            # what uses space and what can go (read-only)
-smd reclaim           # dry run of the preselected plan
-smd reclaim --yes     # do it
-smd things /Volumes/Backup   # an external disk
-smd apps              # installed apps and the data they keep
-smd uninstall Zoom    # dry run; --keep-app clears only its caches, --yes does it
-```
-
-The [user guide](docs/user-guide.md) walks through every screen and command.
-
-## How it stays safe
-
-- Every item is re-checked right before it is acted on. Anything that fails a
-  check is skipped and reported.
-- Never touched: iCloud Drive, cloud-storage folders (Dropbox, OneDrive,
-  Google Drive), Photos / Music / Mail / Messages libraries, Keychains, `.ssh`,
-  `.gnupg`, anything inside `.git`, git-tracked files, symlinks, and files a
-  running program is using.
-- Project artifacts and rendered frames that changed in the last 7 days are
-  not ticked by default, and your own files carry a warning. Whatever is
-  ticked is cleaned: nothing is listed that you can tick but not clean.
-- An app's items are skipped while that app is open. Uninstalling stops what
-  the app left running in the background (a service that runs as root takes
-  the uninstall helper) and moves everything to the Trash, so it can be put
-  back; other components an app installed for every user (`/Library`,
-  privileged helpers) are not touched.
-- Tools with their own cleanup command (uv, npm, pnpm, bun, Yarn, Homebrew,
-  NuGet, `simctl`, Docker) are run instead of deleting their folders, because the
-  tool knows what is still in use. `docker system prune` is never used.
-- Browser history and cookies are erased only when you tick them, only while
-  the browser is closed, in one transaction per database. Passwords,
-  bookmarks, cards and extensions are never touched.
-- Every action goes into a journal, with the space actually freed and how to
-  restore it (`smd journal`, `smd wake`).
-
-## Documentation
-
-| | |
-| --- | --- |
-| [User guide](docs/user-guide.md) | Every screen, the full `smd` reference, safety rules, privacy, uninstalling, FAQ |
-| [Architecture](docs/architecture.md) | How the scanner, live index, recognizers and executor fit together |
-| [Contributing](CONTRIBUTING.md) | Building, testing, conventions, adding a recognizer |
-| [Releasing](docs/releasing.md) | Signing, notarizing and publishing a release (maintainers) |
-| [Changelog](CHANGELOG.md) | What changed in each version |
-| [Security](SECURITY.md) | Reporting a vulnerability or a data-loss bug |
-
-## Build from source
-
-Requires Xcode 26 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
-
-```sh
-git clone https://github.com/kadaliao/suck-my-disk.git
-cd suck-my-disk
-
-# Command line and tests (no Xcode project needed)
-cd Packages/DiskCore
-swift build -c release        # .build/release/smd
-swift test
-
-# The app
-cd ../..
-brew install xcodegen
-xcodegen generate
-open SuckMyDisk.xcodeproj
-```
-
-The project is set up to sign with the maintainer's certificates. Without
-them, pick your own team in Xcode, or build with an ad-hoc signature:
-
-```sh
-xcodebuild -project SuckMyDisk.xcodeproj -scheme SuckMyDisk -configuration Debug \
-  -destination 'generic/platform=macOS' -derivedDataPath build/DerivedData \
-  CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= build
-open build/DerivedData/Build/Products/Debug/SuckMyDisk.app
-```
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the rest of the development setup.
-
-## Contributing
-
-Bug reports, new recognizers and translations are welcome. Please read
-[CONTRIBUTING.md](CONTRIBUTING.md) first; for anything that deletes files, the
-safety rules there are not negotiable. If SuckMyDisk ever removed something it
-shouldn't have, please report it as described in [SECURITY.md](SECURITY.md).
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+详见 [NOTICE.md](NOTICE.md)。

@@ -1,7 +1,7 @@
-.DS_Store
-.build/
-.swiftpm/
-*.xcodeproj/
-DerivedData/
-build/
-xcuserdata/
+bin/
+obj/
+/release/
+.vs/
+*.user
+*.suo
+*_wpftmp.csproj

@@ -1,0 +1,110 @@
+<UserControl x:Class="SuckMyDisk.Windows.SpaceHistoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Foreground="{StaticResource Ink}" UseLayoutRounding="True"
+             Focusable="False" SizeChanged="View_SizeChanged">
+    <UserControl.Resources>
+        <Style x:Key="Section" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <DataTemplate x:Key="CategoryLabel">
+            <DockPanel>
+                <Ellipse Width="9" Height="9" Fill="{Binding Color}" Margin="0,0,6,0"/>
+                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+            </DockPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+    <Grid>
+        <StackPanel x:Name="EmptyState" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Path Style="{StaticResource Icon}" Width="38" Height="32" StrokeThickness="2"
+                  Data="M2,20 H22 M4,17 V11 M9,17 V6 M14,17 V9 M19,17 V3"/>
+            <TextBlock x:Name="StateTitle" FontSize="18" FontWeight="SemiBold" TextAlignment="Center"
+                       TextWrapping="Wrap" HorizontalAlignment="Center" Margin="0,14,0,6"/>
+            <TextBlock x:Name="StateMessage" Style="{StaticResource Caption}" TextAlignment="Center" TextWrapping="Wrap"/>
+        </StackPanel>
+        <ScrollViewer x:Name="History" Visibility="Collapsed" HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto" PanningMode="VerticalOnly" Focusable="False">
+            <StackPanel Margin="2,0,8,12">
+                <DockPanel LastChildFill="True">
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" x:Name="Navigation">
+                        <TextBlock x:Name="RangeLabel" VerticalAlignment="Center" Style="{StaticResource Caption}" Margin="0,0,8,0"/>
+                        <ComboBox x:Name="DateJump" Width="119" Height="28" FontSize="13" VerticalContentAlignment="Center"
+                                  ToolTip="跳转到扫描日期" AutomationProperties.Name="跳转到扫描日期"
+                                  SelectionChanged="DateJump_SelectionChanged" MaxDropDownHeight="260"
+                                  ScrollViewer.CanContentScroll="True" VirtualizingPanel.VirtualizationMode="Recycling">
+                            <ComboBox.ItemsPanel>
+                                <ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate>
+                            </ComboBox.ItemsPanel>
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate><TextBlock Text="{Binding Day, StringFormat={}{0:yyyy-MM-dd}}"/></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <Button x:Name="Earlier" Click="Earlier_Click" ToolTip="查看更早的记录" AutomationProperties.Name="上一页">
+                            <Path Style="{StaticResource Icon}" Width="10" Height="12" Data="M9,1 L3,7 L9,13"/>
+                        </Button>
+                        <Button x:Name="Later" Click="Later_Click" ToolTip="查看更晚的记录" AutomationProperties.Name="下一页">
+                            <Path Style="{StaticResource Icon}" Width="10" Height="12" Data="M3,1 L9,7 L3,13"/>
+                        </Button>
+                        <Button x:Name="Latest" Click="Latest_Click" Content="最新" Foreground="{StaticResource Blue}" FontSize="13"/>
+                    </StackPanel>
+                    <TextBlock Text="谁在吃磁盘" FontWeight="SemiBold" FontSize="18" VerticalAlignment="Center"/>
+                </DockPanel>
+                <TextBlock x:Name="ChartHint" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,3,0,6"/>
+                <Grid x:Name="UsagePlot" Height="200" SizeChanged="UsagePlot_SizeChanged">
+                    <Canvas x:Name="Bars" IsHitTestVisible="False"/>
+                    <UniformGrid x:Name="UsageDays" Rows="1" Margin="0,15,56,0" KeyboardNavigation.TabNavigation="Once"
+                                 PreviewKeyDown="Days_PreviewKeyDown" AutomationProperties.Name="每日分类占用"/>
+                </Grid>
+                <ItemsControl x:Name="Legend" FontSize="12" Foreground="{StaticResource Secondary}" Margin="0,2,0,0"
+                              ItemTemplate="{StaticResource CategoryLabel}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemContainerStyle>
+                        <Style TargetType="ContentPresenter">
+                            <Setter Property="Margin" Value="0,0,15,4"/>
+                            <Setter Property="MaxWidth" Value="220"/>
+                        </Style>
+                    </ItemsControl.ItemContainerStyle>
+                </ItemsControl>
+                <DockPanel Margin="0,14,0,0">
+                    <TextBlock DockPanel.Dock="Right" x:Name="FreeChange" Margin="14,0,0,0" VerticalAlignment="Center"/>
+                    <TextBlock DockPanel.Dock="Right" x:Name="FreeSize" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    <TextBlock Text="卷可用空间" Style="{StaticResource Section}"/>
+                </DockPanel>
+                <Grid x:Name="FreePlot" Height="136">
+                    <Canvas x:Name="Trend" IsHitTestVisible="False"/>
+                    <UniformGrid x:Name="FreeDays" Rows="1" Margin="0,15,56,0" KeyboardNavigation.TabNavigation="Once"
+                                 PreviewKeyDown="Days_PreviewKeyDown" AutomationProperties.Name="每日卷可用空间"/>
+                </Grid>
+                <DockPanel Margin="0,16,0,4">
+                    <TextBlock DockPanel.Dock="Right" x:Name="TotalChange" Margin="14,0,0,0" VerticalAlignment="Center"/>
+                    <TextBlock DockPanel.Dock="Right" x:Name="TotalSize" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="DetailsTitle" Style="{StaticResource Section}" AutomationProperties.LiveSetting="Polite"/>
+                </DockPanel>
+                <TextBlock x:Name="Comparison" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                <ItemsControl x:Name="Details">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="0,8">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="148"/>
+                                        <ColumnDefinition Width="148"/>
+                                    </Grid.ColumnDefinitions>
+                                    <ContentControl Content="{Binding Category}" ContentTemplate="{StaticResource CategoryLabel}"
+                                                    HorizontalContentAlignment="Stretch" Focusable="False"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Size}" HorizontalAlignment="Right"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding Change}" Foreground="{Binding ChangeColor}" HorizontalAlignment="Right"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
