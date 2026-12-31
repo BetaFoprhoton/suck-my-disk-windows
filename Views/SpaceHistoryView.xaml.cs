@@ -12,22 +12,19 @@ public partial class SpaceHistoryView : UserControl
 {
     private sealed record Category(string Key, string Name, Brush Color);
     private readonly record struct AxisScale(int Unit, double Tick, double MaxBytes, int Divisions);
-    private static readonly Category[] Known =
+    private readonly Category[] _known =
     [
-        new(nameof(FindingKind.ProjectOutput), "项目", Paint(35, 129, 246)),
-        new(nameof(FindingKind.FrameSequence), "作品", Paint(245, 52, 98)),
-        new(nameof(FindingKind.DeveloperCache), "开发缓存", Paint(243, 138, 23)),
-        new(nameof(FindingKind.ModelData), "模型", Paint(186, 55, 215)),
-        new(nameof(FindingKind.LargeFile), "大文件", Paint(161, 108, 66)),
-        new("Other", "其他", Paint(32, 187, 202))
+        new(nameof(FindingKind.ProjectOutput), Strings.Projects, Paint(35, 129, 246)),
+        new(nameof(FindingKind.FrameSequence), Strings.Frames, Paint(245, 52, 98)),
+        new(nameof(FindingKind.DeveloperCache), Strings.DeveloperCache, Paint(243, 138, 23)),
+        new(nameof(FindingKind.ModelData), Strings.Models, Paint(186, 55, 215)),
+        new(nameof(FindingKind.LargeFile), Strings.LargeFiles, Paint(161, 108, 66)),
+        new("Other", Strings.Other, Paint(32, 187, 202))
     ];
 
     private static readonly Brush Green = Paint(15, 177, 73);
     private static readonly Brush Increase = Paint(182, 81, 0);
     private static readonly Brush Decrease = Paint(0, 125, 63);
-    private static readonly string[] Units = ["B", "KiB", "MiB", "GiB", "TiB", "PiB", "EiB"];
-    private const string EmptyTitle = "暂无空间记录";
-    private const string EmptyMessage = "完成一次全盘扫描后，这里会显示各类别占用和卷可用空间。\n同一天只保留最后一次成功扫描的记录。";
     private SpaceSnapshot[] _days = [];
     private Category[] _categories = [];
     private AxisScale _usageAxis, _freeAxis;
@@ -36,7 +33,7 @@ public partial class SpaceHistoryView : UserControl
     public SpaceHistoryView()
     {
         InitializeComponent();
-        ShowState(EmptyTitle, EmptyMessage);
+        ShowState(Strings.NoHistory, Strings.NoHistoryMessage);
     }
 
     public void ShowState(string title, string message)
@@ -62,7 +59,7 @@ public partial class SpaceHistoryView : UserControl
     {
         if (snapshots.Count == 0)
         {
-            ShowState(EmptyTitle, EmptyMessage);
+            ShowState(Strings.NoHistory, Strings.NoHistoryMessage);
             return;
         }
 
@@ -79,15 +76,15 @@ public partial class SpaceHistoryView : UserControl
         _usageAxis = GetAxisScale(maxUsed, 4);
         _freeAxis = GetAxisScale(maxFree, 3);
 
-        var extra = keys.Except(Known.Select(c => c.Key)).Order();
-        _categories = Known.Where(c => keys.Contains(c.Key))
+        var extra = keys.Except(_known.Select(c => c.Key)).Order();
+        _categories = _known.Where(c => keys.Contains(c.Key))
             .Concat(extra.Select(key => new Category(key, key, Brushes.SlateGray))).ToArray();
-        DateJump.ItemsSource = _days;
+        DateJump.ItemsSource = _days.Select(day => day.Day.ToString("d")).ToArray();
         Legend.ItemsSource = _categories;
         History.ScrollToTop();
         ChartHint.Text = _days.Length == 1
-            ? "仅有一天的记录。另一天完成全盘扫描后，即可对比变化。"
-            : "按扫描日期显示各类别的逻辑大小。各页刻度一致，点击日期查看明细。";
+            ? Strings.SingleScanHint
+            : Strings.HistoryHint;
         EmptyState.Visibility = Visibility.Collapsed;
         History.Visibility = Visibility.Visible;
         ShowPage();
@@ -120,7 +117,7 @@ public partial class SpaceHistoryView : UserControl
         _end = _days.Length - (_days.Length - 1 - _selected) / _pageSize * _pageSize;
         _first = Math.Max(0, _end - _pageSize);
         Navigation.Visibility = _days.Length > _pageSize ? Visibility.Visible : Visibility.Collapsed;
-        RangeLabel.Text = $"{_first + 1}–{_end} / {_days.Length} 天";
+        RangeLabel.Text = string.Format(Strings.DayRange, _first + 1, _end, _days.Length);
         Earlier.IsEnabled = _first > 0;
         Later.IsEnabled = _end < _days.Length;
         ClearPlots();
@@ -128,23 +125,23 @@ public partial class SpaceHistoryView : UserControl
         {
             var day = _days[i];
             var amounts = _categories.Where(c => day.Categories.GetValueOrDefault(c.Key) > 0)
-                .Select(c => $"{c.Name}  {FormatBytes(day.Categories[c.Key])}");
-            AddDay(UsageDays, i, $"逻辑大小  {FormatBytes(day.UsedBytes)}", string.Join("\n", amounts));
-            AddDay(FreeDays, i, $"可用  {FormatBytes(day.FreeBytes)}", $"卷容量  {FormatBytes(day.CapacityBytes)}");
+                .Select(c => string.Format(Strings.LabelWithSize, c.Name, FormatBytes(day.Categories[c.Key])));
+            AddDay(UsageDays, i, string.Format(Strings.LogicalSize, FormatBytes(day.UsedBytes)), string.Join("\n", amounts));
+            AddDay(FreeDays, i, string.Format(Strings.FreeSize, FormatBytes(day.FreeBytes)), string.Format(Strings.VolumeCapacity, FormatBytes(day.CapacityBytes)));
         }
         ShowSelection();
     }
 
     private void AddDay(UniformGrid grid, int index, string value, string summary)
     {
-        var date = _days[index].Day.ToString("yyyy-MM-dd");
+        var date = _days[index].Day;
         var button = new Button
         {
-            Tag = index, Content = date, FontSize = 11, Padding = new Thickness(0, 0, 0, 2),
+            Tag = index, Content = date.ToString("d"), FontSize = 11, Padding = new Thickness(0, 0, 0, 2),
             VerticalContentAlignment = VerticalAlignment.Bottom,
-            ToolTip = $"{date}   {value}\n{summary}".TrimEnd()
+            ToolTip = string.Format(Strings.DayTip, date, value, summary).TrimEnd()
         };
-        System.Windows.Automation.AutomationProperties.SetName(button, $"{date}  {value}");
+        System.Windows.Automation.AutomationProperties.SetName(button, string.Format(Strings.DaySummary, date, value));
         button.Click += Day_Click;
         grid.Children.Add(button);
     }
@@ -201,12 +198,12 @@ public partial class SpaceHistoryView : UserControl
         DrawCharts();
         var day = _days[_selected];
         var prior = _selected > 0 ? _days[_selected - 1] : null;
-        DetailsTitle.Text = $"{day.Day:yyyy-MM-dd} 的明细";
+        DetailsTitle.Text = string.Format(Strings.DayDetails, day.Day);
         Comparison.Text = prior is null
-            ? "这是最早的扫描记录，暂无可对比的数据。"
-            : $"与上一次扫描（{prior.Day:yyyy-MM-dd}）相比，按变化幅度从大到小排列。";
-        FreeSize.Text = $"{day.Day:MM-dd}   {FormatBytes(day.FreeBytes)}";
-        TotalSize.Text = $"逻辑大小  {FormatBytes(day.UsedBytes)}";
+            ? Strings.FirstScanHint
+            : string.Format(Strings.PreviousScan, prior.Day);
+        FreeSize.Text = string.Format(Strings.DayFreeSpace, day.Day, FormatBytes(day.FreeBytes));
+        TotalSize.Text = string.Format(Strings.LogicalSize, FormatBytes(day.UsedBytes));
         var freeDiff = day.FreeBytes - prior?.FreeBytes;
         var totalDiff = day.UsedBytes - prior?.UsedBytes;
         FreeChange.Text = Signed(freeDiff);
@@ -224,7 +221,10 @@ public partial class SpaceHistoryView : UserControl
 
     private static string Signed(long? diff) => diff switch
     {
-        null => "—", 0 => "持平", > 0 => "+" + FormatBytes(diff.Value), _ => "−" + FormatBytes(-diff.Value)
+        null => Strings.NoValue,
+        0 => Strings.NoChange,
+        > 0 => string.Format(Strings.SizeIncrease, FormatBytes(diff.Value)),
+        _ => string.Format(Strings.SizeDecrease, FormatBytes(-diff.Value))
     };
 
     private Brush DeltaBrush(long? diff) => diff switch
@@ -272,7 +272,7 @@ public partial class SpaceHistoryView : UserControl
     {
         var unit = 0;
         double peak = max;
-        while (peak >= 1024 && unit < Units.Length - 1) { peak /= 1024; unit++; }
+        while (peak >= 1024 && unit < DisplayText.Units.Length - 1) { peak /= 1024; unit++; }
         var desired = Math.Max(peak / divisions, unit == 0 ? 1 : .1);
         var order = Math.Pow(10, Math.Floor(Math.Log10(desired)));
         var tick = new[] { 1, 2, 2.5, 5, 10 }.First(t => t * order >= desired) * order;
@@ -285,7 +285,7 @@ public partial class SpaceHistoryView : UserControl
         var bottom = height - LabelSpace;
         var rule = (Brush)FindResource("Line");
         var text = (Brush)FindResource("Secondary");
-        Add(canvas, new TextBlock { Text = Units[axis.Unit], FontSize = 11, Foreground = text }, width + 6, 0);
+        Add(canvas, new TextBlock { Text = DisplayText.Units[axis.Unit], FontSize = 11, Foreground = text }, width + 6, 0);
         for (int j = 0; j <= axis.Divisions; j++)
         {
             var y = bottom - j * (bottom - top) / axis.Divisions;

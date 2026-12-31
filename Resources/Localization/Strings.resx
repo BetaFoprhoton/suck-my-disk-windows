@@ -1,0 +1,687 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>SuckMyDisk</value>
+  </data>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>SuckMyDisk — Windows</value>
+  </data>
+  <data name="ReadOnly" xml:space="preserve">
+    <value>Read-only review</value>
+  </data>
+  <data name="Navigation" xml:space="preserve">
+    <value>Navigation</value>
+  </data>
+  <data name="LocalDrives" xml:space="preserve">
+    <value>Local drives</value>
+  </data>
+  <data name="ScanDriveTip" xml:space="preserve">
+    <value>Scan this drive in read-only mode and explore folder sizes</value>
+  </data>
+  <data name="ScanDriveName" xml:space="preserve">
+    <value>Scan drive {0}</value>
+  </data>
+  <data name="ScanDriveShort" xml:space="preserve">
+    <value>Scan</value>
+  </data>
+  <data name="ChooseDrive" xml:space="preserve">
+    <value>Select a drive</value>
+  </data>
+  <data name="ChooseDriveTip" xml:space="preserve">
+    <value>Choose a drive to scan or view its timeline</value>
+  </data>
+  <data name="ScanDrive" xml:space="preserve">
+    <value>Scan drive</value>
+  </data>
+  <data name="SearchByNameOrPath" xml:space="preserve">
+    <value>Search by name or path</value>
+  </data>
+  <data name="SearchHint" xml:space="preserve">
+    <value>Search name or path</value>
+  </data>
+  <data name="RescanTip" xml:space="preserve">
+    <value>Rescan the original location (F5)</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>Rescan</value>
+  </data>
+  <data name="ChooseFolder" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="FreeSpace" xml:space="preserve">
+    <value>Free space</value>
+  </data>
+  <data name="ReviewResults" xml:space="preserve">
+    <value>View results</value>
+  </data>
+  <data name="ChooseScanFolder" xml:space="preserve">
+    <value>Choose a folder to scan</value>
+  </data>
+  <data name="ScanInstructions" xml:space="preserve">
+    <value>Choose a local folder. Only names, sizes and modification times are read.</value>
+  </data>
+  <data name="StartScan" xml:space="preserve">
+    <value>Start scan</value>
+  </data>
+  <data name="CancelScan" xml:space="preserve">
+    <value>Cancel scan</value>
+  </data>
+  <data name="ScanFolderPath" xml:space="preserve">
+    <value>Folder to scan</value>
+  </data>
+  <data name="FolderPathHint" xml:space="preserve">
+    <value>Enter or paste a folder path</value>
+  </data>
+  <data name="UpOneLevelTip" xml:space="preserve">
+    <value>Go up one level (Alt+Left)</value>
+  </data>
+  <data name="UpOneLevel" xml:space="preserve">
+    <value>Go up one level</value>
+  </data>
+  <data name="ListMode" xml:space="preserve">
+    <value>List</value>
+  </data>
+  <data name="MapTiles" xml:space="preserve">
+    <value>Disk usage tiles</value>
+  </data>
+  <data name="MapList" xml:space="preserve">
+    <value>Disk usage list</value>
+  </data>
+  <data name="CancelRead" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="SortDescending" xml:space="preserve">
+    <value>Size ↓</value>
+  </data>
+  <data name="FindingsList" xml:space="preserve">
+    <value>Scan results</value>
+  </data>
+  <data name="Reveal" xml:space="preserve">
+    <value>Show in File Explorer</value>
+  </data>
+  <data name="WaitingForFolder" xml:space="preserve">
+    <value>Waiting for a folder</value>
+  </data>
+  <data name="JumpToDate" xml:space="preserve">
+    <value>Jump to scan date</value>
+  </data>
+  <data name="EarlierScans" xml:space="preserve">
+    <value>View earlier scans</value>
+  </data>
+  <data name="PreviousPage" xml:space="preserve">
+    <value>Previous page</value>
+  </data>
+  <data name="LaterScans" xml:space="preserve">
+    <value>View later scans</value>
+  </data>
+  <data name="NextPage" xml:space="preserve">
+    <value>Next page</value>
+  </data>
+  <data name="Latest" xml:space="preserve">
+    <value>Latest</value>
+  </data>
+  <data name="SpaceUsage" xml:space="preserve">
+    <value>Disk usage</value>
+  </data>
+  <data name="DailyUsage" xml:space="preserve">
+    <value>Daily usage by category</value>
+  </data>
+  <data name="DriveFreeSpace" xml:space="preserve">
+    <value>Free space on drive</value>
+  </data>
+  <data name="DailyFreeSpace" xml:space="preserve">
+    <value>Daily free space on drive</value>
+  </data>
+  <data name="FullPathRequired" xml:space="preserve">
+    <value>Enter a full local path, such as D:\Projects.</value>
+  </data>
+  <data name="DriveNotRecognized" xml:space="preserve">
+    <value>The selected drive could not be identified.</value>
+  </data>
+  <data name="DriveRootRequired" xml:space="preserve">
+    <value>A full drive scan must start at the drive root.</value>
+  </data>
+  <data name="FolderRequired" xml:space="preserve">
+    <value>Choose a specific folder instead of the drive root.</value>
+  </data>
+  <data name="LocalDriveRequired" xml:space="preserve">
+    <value>Choose a folder on a fixed or removable local drive. Network shares are not supported.</value>
+  </data>
+  <data name="LinkedPath" xml:space="preserve">
+    <value>The scan path crosses a reparse point or an offline folder. Choose the actual location without following links.</value>
+  </data>
+  <data name="VerifyFolderFailed" xml:space="preserve">
+    <value>Could not verify the selected folder safely. {0}</value>
+  </data>
+  <data name="ProtectedFolder" xml:space="preserve">
+    <value>This path leads to a protected system folder, shared application data, the Recycle Bin or version control metadata. Scanning is blocked.</value>
+  </data>
+  <data name="FolderChanged" xml:space="preserve">
+    <value>The folder identity or availability changed. Select the folder again before scanning.</value>
+  </data>
+  <data name="ProtectedFolderUnverified" xml:space="preserve">
+    <value>A protected Windows directory could not be verified.</value>
+  </data>
+  <data name="VerifyProtectedFolderFailed" xml:space="preserve">
+    <value>Scan stopped because a protected folder could not be verified. Path: {0}</value>
+  </data>
+  <data name="FolderIdentityChanged" xml:space="preserve">
+    <value>The folder identity changed.</value>
+  </data>
+  <data name="OtherFilesGroup" xml:space="preserve">
+    <value>Other files ({0:N0})</value>
+  </data>
+  <data name="OtherLargeFilesGroup" xml:space="preserve">
+    <value>Other large files ({0:N0})</value>
+  </data>
+  <data name="FrameFolderMissing" xml:space="preserve">
+    <value>The folder containing this frame sequence no longer exists.</value>
+  </data>
+  <data name="ItemMissing" xml:space="preserve">
+    <value>This item no longer exists.</value>
+  </data>
+  <data name="VolumeIdentityUnknown" xml:space="preserve">
+    <value>Could not identify this drive. The timeline was neither read nor updated.</value>
+  </data>
+  <data name="NotDirectory" xml:space="preserve">
+    <value>The opened path is not a directory: {0}</value>
+  </data>
+  <data name="CannotEnumerate" xml:space="preserve">
+    <value>Cannot enumerate the opened directory handle.</value>
+  </data>
+  <data name="InvalidDirectoryEntry" xml:space="preserve">
+    <value>The filesystem returned an invalid directory entry.</value>
+  </data>
+  <data name="InvalidEntryOffset" xml:space="preserve">
+    <value>The filesystem returned an invalid directory-entry offset.</value>
+  </data>
+  <data name="OpenDirectoryFailed" xml:space="preserve">
+    <value>Could not open folder ({0}): {1}</value>
+  </data>
+  <data name="PathOutsideScope" xml:space="preserve">
+    <value>Opened path is outside the permitted scope: {0}</value>
+  </data>
+  <data name="ReadAttributesFailed" xml:space="preserve">
+    <value>Cannot read path attributes: {0}</value>
+  </data>
+  <data name="ReadSizeFailed" xml:space="preserve">
+    <value>Cannot read file size: {0}</value>
+  </data>
+  <data name="ReadIdentityFailed" xml:space="preserve">
+    <value>Cannot read file identity: {0}</value>
+  </data>
+  <data name="ResolvePathFailed" xml:space="preserve">
+    <value>Cannot resolve the opened path.</value>
+  </data>
+  <data name="ResolvedPathTooLong" xml:space="preserve">
+    <value>The resolved path exceeds the supported path limit.</value>
+  </data>
+  <data name="TimelineFolderMissing" xml:space="preserve">
+    <value>Could not locate the timeline data folder.</value>
+  </data>
+  <data name="SnapshotDriveUnknown" xml:space="preserve">
+    <value>Could not identify the scanned drive. The snapshot was not saved.</value>
+  </data>
+  <data name="SnapshotSpaceInvalid" xml:space="preserve">
+    <value>The drive reported invalid space data. The snapshot was not saved.</value>
+  </data>
+  <data name="TimelineBusy" xml:space="preserve">
+    <value>The timeline is busy. Please try again later.</value>
+  </data>
+  <data name="SnapshotDriveChanged" xml:space="preserve">
+    <value>The drive changed after the scan. The snapshot was not saved.</value>
+  </data>
+  <data name="SnapshotSizeInvalid" xml:space="preserve">
+    <value>A result has an invalid size. The snapshot was not saved.</value>
+  </data>
+  <data name="TimelineRecordInvalid" xml:space="preserve">
+    <value>The timeline contains an invalid or duplicate record.</value>
+  </data>
+  <data name="TimelineFormatInvalid" xml:space="preserve">
+    <value>The timeline format is invalid. The original file has been preserved.</value>
+  </data>
+  <data name="ModelReason" xml:space="preserve">
+    <value>This is a common model folder for Ollama, LM Studio or Hugging Face. It may contain weights you would need to download again.</value>
+  </data>
+  <data name="NuGetReason" xml:space="preserve">
+    <value>This folder matches a NuGet cache environment variable for the current user. Check whether any projects still depend on these packages.</value>
+  </data>
+  <data name="CacheReason" xml:space="preserve">
+    <value>This path matches a common developer tool cache. Close the relevant tools and check the contents before making changes.</value>
+  </data>
+  <data name="SelectedProjectReason" xml:space="preserve">
+    <value>You selected a typical build or dependency folder. Check the project first. You may not be able to rebuild the contents.</value>
+  </data>
+  <data name="ProjectReason" xml:space="preserve">
+    <value>This folder name typically indicates build output or dependencies. The scan does not check whether you can rebuild the contents or whether Git tracks them.</value>
+  </data>
+  <data name="LargeFileReason" xml:space="preserve">
+    <value>This file is at least 512 MiB. Size alone cannot tell you whether it is safe to delete. Size and timestamp do not uniquely identify a file.</value>
+  </data>
+  <data name="FrameReason" xml:space="preserve">
+    <value>These images share a folder, prefix, number length and extension. Review the frames individually. The folder may contain other files.</value>
+  </data>
+  <data name="AllResults" xml:space="preserve">
+    <value>All results</value>
+  </data>
+  <data name="AllResultsDescription" xml:space="preserve">
+    <value>Search by name or path. Select a result to see why it was listed. Double-click to show it in File Explorer.</value>
+  </data>
+  <data name="DiskMap" xml:space="preserve">
+    <value>Disk map</value>
+  </data>
+  <data name="DiskMapDescription" xml:space="preserve">
+    <value>Explore logical sizes on a drive or in a folder. Double-click a tile or select a list entry to open it.</value>
+  </data>
+  <data name="Timeline" xml:space="preserve">
+    <value>Timeline</value>
+  </data>
+  <data name="TimelineDescription" xml:space="preserve">
+    <value>Successful drive scans save daily snapshots. Compare logical sizes by category and free space on the drive.</value>
+  </data>
+  <data name="Projects" xml:space="preserve">
+    <value>Projects</value>
+  </data>
+  <data name="ProjectsDescription" xml:space="preserve">
+    <value>Project dependencies and build output. Folders such as bin and obj need a project marker alongside them. The contents may not be reproducible.</value>
+  </data>
+  <data name="ProjectsCaption" xml:space="preserve">
+    <value>Builds and dependencies</value>
+  </data>
+  <data name="Frames" xml:space="preserve">
+    <value>Frames</value>
+  </data>
+  <data name="FramesDescription" xml:space="preserve">
+    <value>Possible frame sequences of at least 12 images in one folder with matching prefixes, number lengths and extensions.</value>
+  </data>
+  <data name="FramesCaption" xml:space="preserve">
+    <value>Possible frame sequences</value>
+  </data>
+  <data name="DeveloperCache" xml:space="preserve">
+    <value>Dev cache</value>
+  </data>
+  <data name="CacheDescription" xml:space="preserve">
+    <value>Common developer tool cache paths. NuGet packages, npm packages and other dependencies may still be in use.</value>
+  </data>
+  <data name="CacheCaption" xml:space="preserve">
+    <value>NuGet, npm and more</value>
+  </data>
+  <data name="Models" xml:space="preserve">
+    <value>Models</value>
+  </data>
+  <data name="ModelsDescription" xml:space="preserve">
+    <value>Common Ollama, LM Studio and Hugging Face folders that may contain local model weights.</value>
+  </data>
+  <data name="ModelsCaption" xml:space="preserve">
+    <value>Local models and weights</value>
+  </data>
+  <data name="LargeFiles" xml:space="preserve">
+    <value>Large files</value>
+  </data>
+  <data name="LargeFilesDescription" xml:space="preserve">
+    <value>Files with a logical size of at least 512 MiB, including files already counted in a folder.</value>
+  </data>
+  <data name="LargeFilesCaption" xml:space="preserve">
+    <value>Files ≥ 512 MiB</value>
+  </data>
+  <data name="AllCategories" xml:space="preserve">
+    <value>Browse all categories</value>
+  </data>
+  <data name="OtherFiles" xml:space="preserve">
+    <value>Other files</value>
+  </data>
+  <data name="SkipDetails" xml:space="preserve">
+    <value>Access denied {0:N0}  ·  Protected {1:N0}  ·  Linked or offline {2:N0}  ·  Read errors {3:N0}</value>
+  </data>
+  <data name="ProjectOutput" xml:space="preserve">
+    <value>Build output / dependencies</value>
+  </data>
+  <data name="ModelData" xml:space="preserve">
+    <value>Model data</value>
+  </data>
+  <data name="PossibleFrames" xml:space="preserve">
+    <value>Possible frame sequence</value>
+  </data>
+  <data name="Folder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="Group" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="DriveFreeLabel" xml:space="preserve">
+    <value>{0} free</value>
+  </data>
+  <data name="DriveDetails" xml:space="preserve">
+    <value>{0}  {1} free of {2}. Click to choose a folder.</value>
+  </data>
+  <data name="OneItem" xml:space="preserve">
+    <value>{0:N0} item</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>{0:N0} items</value>
+  </data>
+  <data name="OneFile" xml:space="preserve">
+    <value>{0:N0} file</value>
+  </data>
+  <data name="Files" xml:space="preserve">
+    <value>{0:N0} files</value>
+  </data>
+  <data name="OneFolder" xml:space="preserve">
+    <value>{0:N0} folder</value>
+  </data>
+  <data name="Folders" xml:space="preserve">
+    <value>{0:N0} folders</value>
+  </data>
+  <data name="Allocated" xml:space="preserve">
+    <value>Allocated space is {0}.</value>
+  </data>
+  <data name="PartlyAllocated" xml:space="preserve">
+    <value>Confirmed allocation is {0}. Files with unknown allocation: {1:N0}.</value>
+  </data>
+  <data name="LinksDeduplicated" xml:space="preserve">
+    <value>Duplicate hard links excluded: {0:N0}.</value>
+  </data>
+  <data name="AccountingNote" xml:space="preserve">
+    <value>The bar shows logical size. Large files count toward their folders first. Neither figure estimates how much space you can reclaim.</value>
+  </data>
+  <data name="LabelWithSize" xml:space="preserve">
+    <value>{0}  {1}</value>
+  </data>
+  <data name="ByteSize" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="ReadyToScan" xml:space="preserve">
+    <value>Ready to scan</value>
+  </data>
+  <data name="DriveFreeSpaceTitle" xml:space="preserve">
+    <value>Free space on {0}</value>
+  </data>
+  <data name="DriveCapacity" xml:space="preserve">
+    <value>Drive capacity  {0}</value>
+  </data>
+  <data name="UsedSize" xml:space="preserve">
+    <value>Used  {0}</value>
+  </data>
+  <data name="Used" xml:space="preserve">
+    <value>Used</value>
+  </data>
+  <data name="Free" xml:space="preserve">
+    <value>Free</value>
+  </data>
+  <data name="ChooseFolderFirst" xml:space="preserve">
+    <value>Choose a folder or enter its path first.</value>
+  </data>
+  <data name="ScannedSize" xml:space="preserve">
+    <value>Size scanned</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>Scanning…</value>
+  </data>
+  <data name="ReadingFiles" xml:space="preserve">
+    <value>Reading file information…</value>
+  </data>
+  <data name="PartialLogicalSize" xml:space="preserve">
+    <value>Logical size scanned so far</value>
+  </data>
+  <data name="LogicalFileSize" xml:space="preserve">
+    <value>Logical file size</value>
+  </data>
+  <data name="ScanScope" xml:space="preserve">
+    <value>Scanned location  {0}</value>
+  </data>
+  <data name="CancelledPartial" xml:space="preserve">
+    <value>Cancelled · Showing partial results</value>
+  </data>
+  <data name="ScanComplete" xml:space="preserve">
+    <value>Scan complete</value>
+  </data>
+  <data name="ScanDuration" xml:space="preserve">
+    <value>{0}  ·  {1:0.00} s</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>Scan failed</value>
+  </data>
+  <data name="CannotScanHere" xml:space="preserve">
+    <value>Cannot scan this location</value>
+  </data>
+  <data name="CheckScanPath" xml:space="preserve">
+    <value>Scan failed. Check the path and your permissions.</value>
+  </data>
+  <data name="TileMode" xml:space="preserve">
+    <value>Tiles</value>
+  </data>
+  <data name="EmptyMap" xml:space="preserve">
+    <value>Select a drive above and choose Scan drive, or scan a folder from Overview.</value>
+  </data>
+  <data name="ZeroSizeMap" xml:space="preserve">
+    <value>No entries take up space here. Switch to the list to see them.</value>
+  </data>
+  <data name="CancelledEmptyMap" xml:space="preserve">
+    <value>Scan cancelled. No entries to display here.</value>
+  </data>
+  <data name="EmptyFolder" xml:space="preserve">
+    <value>No files or folders were read at this location.</value>
+  </data>
+  <data name="ReadingPath" xml:space="preserve">
+    <value>Reading {0}…</value>
+  </data>
+  <data name="MapExplanation" xml:space="preserve">
+    <value>Sizes are logical. Scans skip protected or inaccessible locations.</value>
+  </data>
+  <data name="DriveScanScope" xml:space="preserve">
+    <value>Drive scan {0}</value>
+  </data>
+  <data name="FolderScanScope" xml:space="preserve">
+    <value>Folder scan</value>
+  </data>
+  <data name="ReadOnlyMapEntry" xml:space="preserve">
+    <value>Read-only disk map entry.</value>
+  </data>
+  <data name="RevealFailed" xml:space="preserve">
+    <value>Cannot show this item in File Explorer</value>
+  </data>
+  <data name="FolderReadCancelled" xml:space="preserve">
+    <value>Folder read cancelled.</value>
+  </data>
+  <data name="FolderReadComplete" xml:space="preserve">
+    <value>Folder loaded  ·  {0:0.00} s</value>
+  </data>
+  <data name="CannotReadHere" xml:space="preserve">
+    <value>Cannot read this folder.</value>
+  </data>
+  <data name="FolderReadFailed" xml:space="preserve">
+    <value>Cannot read folder</value>
+  </data>
+  <data name="SavingSnapshot" xml:space="preserve">
+    <value>Scan complete. Saving a timeline snapshot…</value>
+  </data>
+  <data name="SnapshotSaved" xml:space="preserve">
+    <value>Scan complete  ·  {0:0.00} s  ·  Timeline snapshot saved</value>
+  </data>
+  <data name="SnapshotFailed" xml:space="preserve">
+    <value>Scan complete. Snapshot not saved. See Timeline for details.</value>
+  </data>
+  <data name="NoDriveSelected" xml:space="preserve">
+    <value>No local drive selected.</value>
+  </data>
+  <data name="SelectDriveTitle" xml:space="preserve">
+    <value>Choose a drive</value>
+  </data>
+  <data name="SelectDriveMessage" xml:space="preserve">
+    <value>Select a drive to view its scan history.</value>
+  </data>
+  <data name="LoadingHistory" xml:space="preserve">
+    <value>Loading scan history</value>
+  </data>
+  <data name="LoadingSnapshots" xml:space="preserve">
+    <value>Loading snapshots for this drive.</value>
+  </data>
+  <data name="HistoryReadFailed" xml:space="preserve">
+    <value>Cannot load scan history</value>
+  </data>
+  <data name="Cancelling" xml:space="preserve">
+    <value>Cancelling… Waiting for the current file system operation to finish.</value>
+  </data>
+  <data name="SortAscending" xml:space="preserve">
+    <value>Size ↑</value>
+  </data>
+  <data name="NotScanned" xml:space="preserve">
+    <value>No scan yet</value>
+  </data>
+  <data name="NoMatches" xml:space="preserve">
+    <value>No matches</value>
+  </data>
+  <data name="StartWithFolder" xml:space="preserve">
+    <value>Start with a folder</value>
+  </data>
+  <data name="ScanCancelled" xml:space="preserve">
+    <value>Scan cancelled</value>
+  </data>
+  <data name="NoFindings" xml:space="preserve">
+    <value>No items found</value>
+  </data>
+  <data name="TryAnotherQuery" xml:space="preserve">
+    <value>Try another name or path.</value>
+  </data>
+  <data name="ResultsInstructions" xml:space="preserve">
+    <value>Choose a local folder and start a scan to see results here.</value>
+  </data>
+  <data name="PartialResultsOnly" xml:space="preserve">
+    <value>Only results found before cancellation are shown.</value>
+  </data>
+  <data name="MatchingItemsOnly" xml:space="preserve">
+    <value>Only items that match the detection rules are shown.</value>
+  </data>
+  <data name="ClearSearch" xml:space="preserve">
+    <value>Clear search</value>
+  </data>
+  <data name="ItemsFound" xml:space="preserve">
+    <value>Found {0}</value>
+  </data>
+  <data name="PartialItemsFound" xml:space="preserve">
+    <value>Found {0} (partial results)</value>
+  </data>
+  <data name="PartialResults" xml:space="preserve">
+    <value>Partial results</value>
+  </data>
+  <data name="MapUsage" xml:space="preserve">
+    <value>Map entries {0:N0}  ·  Logical size {1}</value>
+  </data>
+  <data name="MapReadCounts" xml:space="preserve">
+    <value>Read {0} and {1}  ·  Skipped {2:N0}</value>
+  </data>
+  <data name="NextDrive" xml:space="preserve">
+    <value>Next drive scan {0}</value>
+  </data>
+  <data name="SnapshotError" xml:space="preserve">
+    <value>The latest snapshot was not saved. {0}</value>
+  </data>
+  <data name="LegacyHistory" xml:space="preserve">
+    <value>Older records kept separately due to missing drive IDs: {0:N0}</value>
+  </data>
+  <data name="HistorySummary" xml:space="preserve">
+    <value>{0}  ·  Days with manual scans: {1:N0}</value>
+  </data>
+  <data name="ScanStats" xml:space="preserve">
+    <value>{0}  ·  Skipped {1:N0}</value>
+  </data>
+  <data name="ResultCount" xml:space="preserve">
+    <value>{0}  ·  {1}</value>
+  </data>
+  <data name="SelectedItem" xml:space="preserve">
+    <value>{0}  ·  {1}  ·  {2}</value>
+  </data>
+  <data name="DetailSeparator" xml:space="preserve">
+    <value>  ·</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="NoHistory" xml:space="preserve">
+    <value>No scan history yet</value>
+  </data>
+  <data name="NoHistoryMessage" xml:space="preserve">
+    <value>Scan a drive to see usage by category and free space here.
+Only the last successful scan of each day is kept.</value>
+  </data>
+  <data name="SingleScanHint" xml:space="preserve">
+    <value>Only one day is available. Scan the drive on another day to compare usage.</value>
+  </data>
+  <data name="HistoryHint" xml:space="preserve">
+    <value>Logical size by scan date. All pages use the same scale. Select a date for details.</value>
+  </data>
+  <data name="DayRange" xml:space="preserve">
+    <value>Days {0}–{1} of {2}</value>
+  </data>
+  <data name="LogicalSize" xml:space="preserve">
+    <value>Logical size  {0}</value>
+  </data>
+  <data name="FreeSize" xml:space="preserve">
+    <value>Free  {0}</value>
+  </data>
+  <data name="VolumeCapacity" xml:space="preserve">
+    <value>Capacity  {0}</value>
+  </data>
+  <data name="FirstScanHint" xml:space="preserve">
+    <value>This is the earliest scan. There is no earlier data to compare.</value>
+  </data>
+  <data name="NoChange" xml:space="preserve">
+    <value>No change</value>
+  </data>
+  <data name="TileHelp" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="TileTip" xml:space="preserve">
+    <value>{0}  ·  {1}
+{2}</value>
+  </data>
+  <data name="DayDetails" xml:space="preserve">
+    <value>Details for {0:d}</value>
+  </data>
+  <data name="PreviousScan" xml:space="preserve">
+    <value>Changes since the previous scan on {0:d}, largest first.</value>
+  </data>
+  <data name="DayFreeSpace" xml:space="preserve">
+    <value>{0:d}   {1}</value>
+  </data>
+  <data name="DaySummary" xml:space="preserve">
+    <value>{0:d}  {1}</value>
+  </data>
+  <data name="DayTip" xml:space="preserve">
+    <value>{0:d}   {1}
+{2}</value>
+  </data>
+  <data name="SizeIncrease" xml:space="preserve">
+    <value>+{0}</value>
+  </data>
+  <data name="SizeDecrease" xml:space="preserve">
+    <value>−{0}</value>
+  </data>
+  <data name="NoValue" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="BackToOverview" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="LanguageTag" xml:space="preserve">
+    <value>en</value>
+  </data>
+</root>

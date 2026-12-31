@@ -1,0 +1,17 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="Ink" Color="#24262B"/>
+    <SolidColorBrush x:Key="Secondary" Color="#656B75"/>
+    <SolidColorBrush x:Key="Blue" Color="#2463E4"/>
+    <SolidColorBrush x:Key="Paper" Color="#F5F6F8"/>
+    <SolidColorBrush x:Key="Line" Color="#E7E8EC"/>
+    <Geometry x:Key="FolderIcon">M2,7 V5 Q2,3 4,3 H9 L12,6 H20 Q22,6 22,8 V18 Q22,20 20,20 H4 Q2,20 2,18 Z M2,9 H22</Geometry>
+    <Geometry x:Key="DriveIcon">M2,14 L5,5 Q5,4 7,4 H17 Q19,4 19,5 L22,14 V18 Q22,20 20,20 H4 Q2,20 2,18 Z M2,14 H22 M16,17 H18</Geometry>
+    <SolidColorBrush x:Key="MapFolder" Color="#E9E9EC"/>
+    <SolidColorBrush x:Key="MapFile" Color="#BCBDC2"/>
+    <SolidColorBrush x:Key="MapProject" Color="#74B8F7"/>
+    <SolidColorBrush x:Key="MapFrames" Color="#F58AA6"/>
+    <SolidColorBrush x:Key="MapCache" Color="#F9BB86"/>
+    <SolidColorBrush x:Key="MapModel" Color="#D98CE7"/>
+    <SolidColorBrush x:Key="MapLargeFile" Color="#C9B3A3"/>
+</ResourceDictionary>

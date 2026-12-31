@@ -11,12 +11,12 @@ internal static class ExplorerService
         var explorer = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
         if (finding.Kind == FindingKind.FrameSequence)
         {
-            if (!Directory.Exists(path)) throw new DirectoryNotFoundException("此帧序列所在的文件夹已不存在。");
+            if (!Directory.Exists(path)) throw new DirectoryNotFoundException(Strings.FrameFolderMissing);
             Process.Start(new ProcessStartInfo(explorer) { ArgumentList = { path } });
             return;
         }
 
-        if (!File.Exists(path) && !Directory.Exists(path)) throw new FileNotFoundException("此项目已不存在。", path);
+        if (!File.Exists(path) && !Directory.Exists(path)) throw new FileNotFoundException(Strings.ItemMissing, path);
         Process.Start(new ProcessStartInfo(explorer, $"/select,\"{path}\""));
     }
 }

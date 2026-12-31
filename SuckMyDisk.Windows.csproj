@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <NeutralLanguage>en</NeutralLanguage>
     <ApplicationIcon>Disk.ico</ApplicationIcon>
   </PropertyGroup>
 
@@ -15,8 +16,17 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="SuckMyDisk.Tests/**/*.cs" />
+    <InternalsVisibleTo Include="SuckMyDisk.Tests" />
+    <EmbeddedResource Update="Resources/Localization/Strings.resx"
+                      StronglyTypedLanguage="C#" StronglyTypedClassName="Strings"
+                      StronglyTypedNamespace="$(RootNamespace)"
+                      StronglyTypedManifestPrefix="$(RootNamespace).Resources.Localization"
+                      PublicClass="true" />
     <Resource Include="Disk.ico" />
     <None Update="LICENSE;NOTICE.md;README.md" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
   </ItemGroup>
 
+  <!-- WPF compiles a temporary assembly before the normal resource pass. -->
+  <Target Name="PrepareLocalizedStrings" BeforeTargets="CoreCompile" DependsOnTargets="PrepareResourceNames;ResGen" />
 </Project>

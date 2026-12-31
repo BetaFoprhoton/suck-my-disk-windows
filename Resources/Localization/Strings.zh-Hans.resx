@@ -1,0 +1,687 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>SuckMyDisk</value>
+  </data>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>SuckMyDisk — Windows</value>
+  </data>
+  <data name="ReadOnly" xml:space="preserve">
+    <value>只读扫描</value>
+  </data>
+  <data name="Navigation" xml:space="preserve">
+    <value>浏览</value>
+  </data>
+  <data name="LocalDrives" xml:space="preserve">
+    <value>本地磁盘</value>
+  </data>
+  <data name="ScanDriveTip" xml:space="preserve">
+    <value>只读扫描这个盘符对应的卷，查看各文件夹占了多少空间</value>
+  </data>
+  <data name="ScanDriveName" xml:space="preserve">
+    <value>全盘扫描 {0}</value>
+  </data>
+  <data name="ScanDriveShort" xml:space="preserve">
+    <value>全盘</value>
+  </data>
+  <data name="ChooseDrive" xml:space="preserve">
+    <value>选择磁盘</value>
+  </data>
+  <data name="ChooseDriveTip" xml:space="preserve">
+    <value>选择要扫描的磁盘，或查看该磁盘的时间线</value>
+  </data>
+  <data name="ScanDrive" xml:space="preserve">
+    <value>全盘扫描</value>
+  </data>
+  <data name="SearchByNameOrPath" xml:space="preserve">
+    <value>按名称或路径搜索</value>
+  </data>
+  <data name="SearchHint" xml:space="preserve">
+    <value>搜索名称或路径</value>
+  </data>
+  <data name="RescanTip" xml:space="preserve">
+    <value>重新扫描上次选中的位置 (F5)</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>重新扫描</value>
+  </data>
+  <data name="ChooseFolder" xml:space="preserve">
+    <value>选择文件夹</value>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>概览</value>
+  </data>
+  <data name="FreeSpace" xml:space="preserve">
+    <value>可用空间</value>
+  </data>
+  <data name="ReviewResults" xml:space="preserve">
+    <value>查看结果</value>
+  </data>
+  <data name="ChooseScanFolder" xml:space="preserve">
+    <value>选择要扫描的文件夹</value>
+  </data>
+  <data name="ScanInstructions" xml:space="preserve">
+    <value>请选择本地文件夹。扫描只读取文件名、大小、修改时间等信息，不会修改文件。</value>
+  </data>
+  <data name="StartScan" xml:space="preserve">
+    <value>开始扫描</value>
+  </data>
+  <data name="CancelScan" xml:space="preserve">
+    <value>取消扫描</value>
+  </data>
+  <data name="ScanFolderPath" xml:space="preserve">
+    <value>要扫描的文件夹路径</value>
+  </data>
+  <data name="FolderPathHint" xml:space="preserve">
+    <value>输入或粘贴文件夹路径</value>
+  </data>
+  <data name="UpOneLevelTip" xml:space="preserve">
+    <value>返回上一级 (Alt+左箭头)</value>
+  </data>
+  <data name="UpOneLevel" xml:space="preserve">
+    <value>返回上一级</value>
+  </data>
+  <data name="ListMode" xml:space="preserve">
+    <value>列表</value>
+  </data>
+  <data name="MapTiles" xml:space="preserve">
+    <value>空间分布图</value>
+  </data>
+  <data name="MapList" xml:space="preserve">
+    <value>空间占用列表</value>
+  </data>
+  <data name="CancelRead" xml:space="preserve">
+    <value>取消读取</value>
+  </data>
+  <data name="SortDescending" xml:space="preserve">
+    <value>大小 ↓</value>
+  </data>
+  <data name="FindingsList" xml:space="preserve">
+    <value>扫描结果列表</value>
+  </data>
+  <data name="Reveal" xml:space="preserve">
+    <value>在资源管理器中查看</value>
+  </data>
+  <data name="WaitingForFolder" xml:space="preserve">
+    <value>请选择文件夹</value>
+  </data>
+  <data name="JumpToDate" xml:space="preserve">
+    <value>跳转到扫描日期</value>
+  </data>
+  <data name="EarlierScans" xml:space="preserve">
+    <value>查看更早的记录</value>
+  </data>
+  <data name="PreviousPage" xml:space="preserve">
+    <value>上一页</value>
+  </data>
+  <data name="LaterScans" xml:space="preserve">
+    <value>查看更晚的记录</value>
+  </data>
+  <data name="NextPage" xml:space="preserve">
+    <value>下一页</value>
+  </data>
+  <data name="Latest" xml:space="preserve">
+    <value>最新</value>
+  </data>
+  <data name="SpaceUsage" xml:space="preserve">
+    <value>各类文件占了多少空间？</value>
+  </data>
+  <data name="DailyUsage" xml:space="preserve">
+    <value>各类别每天占用的空间</value>
+  </data>
+  <data name="DriveFreeSpace" xml:space="preserve">
+    <value>磁盘可用空间</value>
+  </data>
+  <data name="DailyFreeSpace" xml:space="preserve">
+    <value>磁盘每天的可用空间</value>
+  </data>
+  <data name="FullPathRequired" xml:space="preserve">
+    <value>请输入完整的本地路径，例如 D:\Projects。</value>
+  </data>
+  <data name="DriveNotRecognized" xml:space="preserve">
+    <value>无法识别所选磁盘。</value>
+  </data>
+  <data name="DriveRootRequired" xml:space="preserve">
+    <value>请从磁盘根目录开始全盘扫描。</value>
+  </data>
+  <data name="FolderRequired" xml:space="preserve">
+    <value>请选择一个文件夹。要从根目录开始扫描，请点击“全盘扫描”。</value>
+  </data>
+  <data name="LocalDriveRequired" xml:space="preserve">
+    <value>请选择本地固定磁盘或可移动磁盘上的文件夹。无法扫描网络共享文件夹。</value>
+  </data>
+  <data name="LinkedPath" xml:space="preserve">
+    <value>路径中有重解析点（如符号链接）或离线文件夹。请直接选择目标文件夹，并确保它在本地可用。</value>
+  </data>
+  <data name="VerifyFolderFailed" xml:space="preserve">
+    <value>无法确认所选文件夹能否安全扫描。{0}</value>
+  </data>
+  <data name="ProtectedFolder" xml:space="preserve">
+    <value>无法扫描受保护的位置，包括 Windows 系统目录、共享应用数据目录、回收站和版本控制工具的元数据目录。</value>
+  </data>
+  <data name="FolderChanged" xml:space="preserve">
+    <value>所选文件夹的标识或访问状态已改变。请重新选择后再扫描。</value>
+  </data>
+  <data name="ProtectedFolderUnverified" xml:space="preserve">
+    <value>无法验证受保护的 Windows 文件夹。</value>
+  </data>
+  <data name="VerifyProtectedFolderFailed" xml:space="preserve">
+    <value>无法验证受保护的文件夹 {0}，扫描已停止。</value>
+  </data>
+  <data name="FolderIdentityChanged" xml:space="preserve">
+    <value>文件夹的标识已改变。</value>
+  </data>
+  <data name="OtherFilesGroup" xml:space="preserve">
+    <value>其他文件（{0:N0} 个）</value>
+  </data>
+  <data name="OtherLargeFilesGroup" xml:space="preserve">
+    <value>其他大文件（{0:N0} 个）</value>
+  </data>
+  <data name="FrameFolderMissing" xml:space="preserve">
+    <value>这组图片所在的文件夹已不存在。</value>
+  </data>
+  <data name="ItemMissing" xml:space="preserve">
+    <value>这个文件或文件夹已不存在。</value>
+  </data>
+  <data name="VolumeIdentityUnknown" xml:space="preserve">
+    <value>无法确认当前磁盘的唯一标识，因此没有读取或更新它的时间线。</value>
+  </data>
+  <data name="NotDirectory" xml:space="preserve">
+    <value>路径 {0} 没有指向文件夹。</value>
+  </data>
+  <data name="CannotEnumerate" xml:space="preserve">
+    <value>无法列出这个文件夹里的文件和子文件夹。</value>
+  </data>
+  <data name="InvalidDirectoryEntry" xml:space="preserve">
+    <value>文件系统返回了无效的目录项。</value>
+  </data>
+  <data name="InvalidEntryOffset" xml:space="preserve">
+    <value>文件系统返回了无效的目录项偏移量。</value>
+  </data>
+  <data name="OpenDirectoryFailed" xml:space="preserve">
+    <value>无法打开文件夹 {1}（{0}）。</value>
+  </data>
+  <data name="PathOutsideScope" xml:space="preserve">
+    <value>路径 {0} 超出了允许扫描的范围。</value>
+  </data>
+  <data name="ReadAttributesFailed" xml:space="preserve">
+    <value>无法读取 {0} 的属性。</value>
+  </data>
+  <data name="ReadSizeFailed" xml:space="preserve">
+    <value>无法读取文件 {0} 的大小。</value>
+  </data>
+  <data name="ReadIdentityFailed" xml:space="preserve">
+    <value>无法读取文件 {0} 的标识。</value>
+  </data>
+  <data name="ResolvePathFailed" xml:space="preserve">
+    <value>无法解析已打开的路径。</value>
+  </data>
+  <data name="ResolvedPathTooLong" xml:space="preserve">
+    <value>解析后的路径超出了长度限制。</value>
+  </data>
+  <data name="TimelineFolderMissing" xml:space="preserve">
+    <value>找不到保存时间线记录的文件夹。</value>
+  </data>
+  <data name="SnapshotDriveUnknown" xml:space="preserve">
+    <value>无法确认所扫描卷的唯一标识。</value>
+  </data>
+  <data name="SnapshotSpaceInvalid" xml:space="preserve">
+    <value>磁盘空间数据无效。</value>
+  </data>
+  <data name="TimelineBusy" xml:space="preserve">
+    <value>时间线正在使用中，请稍后再试。</value>
+  </data>
+  <data name="SnapshotDriveChanged" xml:space="preserve">
+    <value>保存记录时，这个盘符已指向另一个卷。</value>
+  </data>
+  <data name="SnapshotSizeInvalid" xml:space="preserve">
+    <value>有些扫描结果的大小无效。</value>
+  </data>
+  <data name="TimelineRecordInvalid" xml:space="preserve">
+    <value>时间线中有无效或重复的记录。</value>
+  </data>
+  <data name="TimelineFormatInvalid" xml:space="preserve">
+    <value>无法识别时间线文件的格式，原文件已保留。</value>
+  </data>
+  <data name="ModelReason" xml:space="preserve">
+    <value>Ollama、LM Studio 或 Hugging Face 常把模型放在这个位置。这里可能存有模型权重，删除后可能需要重新下载。</value>
+  </data>
+  <data name="NuGetReason" xml:space="preserve">
+    <value>当前用户的 NuGet 环境变量指向这个缓存文件夹。请先确认是否还有项目依赖这些包。</value>
+  </data>
+  <data name="CacheReason" xml:space="preserve">
+    <value>开发工具通常在这个位置存放缓存。处理前，请先退出相关工具，检查文件夹里的内容。</value>
+  </data>
+  <data name="SelectedProjectReason" xml:space="preserve">
+    <value>你选中的文件夹通常用来存放构建产物或项目依赖。请先核对所属项目，里面的文件未必都能重新生成。</value>
+  </data>
+  <data name="ProjectReason" xml:space="preserve">
+    <value>这类文件夹通常用来存放构建产物或项目依赖。程序没有检查 Git 是否跟踪这些文件，也无法确认它们能否重新生成。</value>
+  </data>
+  <data name="LargeFileReason" xml:space="preserve">
+    <value>这个文件的逻辑大小至少为 512 MiB。仅凭大小无法判断能否安全删除。即使大小和修改时间都相同，也不能断定是同一个文件。</value>
+  </data>
+  <data name="FrameReason" xml:space="preserve">
+    <value>这些图片的文件名前缀、编号位数和扩展名都相同。文件夹里可能还有其他文件，请逐张核对哪些图片属于这组帧。</value>
+  </data>
+  <data name="AllResults" xml:space="preserve">
+    <value>全部结果</value>
+  </data>
+  <data name="AllResultsDescription" xml:space="preserve">
+    <value>按名称或路径搜索。选中一项查看识别依据，双击可在资源管理器中找到它。</value>
+  </data>
+  <data name="DiskMap" xml:space="preserve">
+    <value>空间分布</value>
+  </data>
+  <data name="DiskMapDescription" xml:space="preserve">
+    <value>查看整个磁盘或所选文件夹的空间分布。图块面积按逻辑大小计算。双击图块或点击列表中的文件夹，可以逐层查看。</value>
+  </data>
+  <data name="Timeline" xml:space="preserve">
+    <value>时间线</value>
+  </data>
+  <data name="TimelineDescription" xml:space="preserve">
+    <value>每次全盘扫描成功后，时间线会保留当天最新的记录。你可以对比各类别的逻辑大小和磁盘可用空间的变化。</value>
+  </data>
+  <data name="Projects" xml:space="preserve">
+    <value>项目</value>
+  </data>
+  <data name="ProjectsDescription" xml:space="preserve">
+    <value>扫描项目时，只有在上级目录中找到项目标记文件，程序才会把 bin、obj 等文件夹归到这里。如果你直接选中这些文件夹，程序会跳过这一步。里面的文件未必都能重新生成。</value>
+  </data>
+  <data name="ProjectsCaption" xml:space="preserve">
+    <value>依赖与构建产物</value>
+  </data>
+  <data name="Frames" xml:space="preserve">
+    <value>帧序列</value>
+  </data>
+  <data name="FramesDescription" xml:space="preserve">
+    <value>如果同一文件夹里至少有 12 张图片的文件名前缀、编号位数和扩展名都相同，它们可能是一组渲染帧。</value>
+  </data>
+  <data name="FramesCaption" xml:space="preserve">
+    <value>疑似渲染帧序列</value>
+  </data>
+  <data name="DeveloperCache" xml:space="preserve">
+    <value>开发缓存</value>
+  </data>
+  <data name="CacheDescription" xml:space="preserve">
+    <value>这些文件夹位于开发工具常用的缓存路径。项目可能还在使用其中的 NuGet 包、npm 包或其他依赖。</value>
+  </data>
+  <data name="CacheCaption" xml:space="preserve">
+    <value>NuGet、npm 等缓存</value>
+  </data>
+  <data name="Models" xml:space="preserve">
+    <value>模型</value>
+  </data>
+  <data name="ModelsDescription" xml:space="preserve">
+    <value>这些是 Ollama、LM Studio 和 Hugging Face 常用的模型文件夹，里面可能存有模型权重。</value>
+  </data>
+  <data name="ModelsCaption" xml:space="preserve">
+    <value>本地模型与权重</value>
+  </data>
+  <data name="LargeFiles" xml:space="preserve">
+    <value>大文件</value>
+  </data>
+  <data name="LargeFilesDescription" xml:space="preserve">
+    <value>这里列出逻辑大小至少为 512 MiB 的文件。已计入所属文件夹的大文件也会出现在这里。</value>
+  </data>
+  <data name="LargeFilesCaption" xml:space="preserve">
+    <value>每个文件至少 512 MiB</value>
+  </data>
+  <data name="AllCategories" xml:space="preserve">
+    <value>浏览所有类别</value>
+  </data>
+  <data name="OtherFiles" xml:space="preserve">
+    <value>其他文件</value>
+  </data>
+  <data name="SkipDetails" xml:space="preserve">
+    <value>无访问权限 {0:N0}  ·  受保护 {1:N0}  ·  链接或离线 {2:N0}  ·  读取失败 {3:N0}</value>
+  </data>
+  <data name="ProjectOutput" xml:space="preserve">
+    <value>构建产物和项目依赖</value>
+  </data>
+  <data name="ModelData" xml:space="preserve">
+    <value>模型数据</value>
+  </data>
+  <data name="PossibleFrames" xml:space="preserve">
+    <value>疑似帧序列</value>
+  </data>
+  <data name="Folder" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="Group" xml:space="preserve">
+    <value>汇总</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="DriveFreeLabel" xml:space="preserve">
+    <value>{0} 可用</value>
+  </data>
+  <data name="DriveDetails" xml:space="preserve">
+    <value>{0}  共 {2}，可用 {1}。点击选择这个磁盘上的文件夹。</value>
+  </data>
+  <data name="OneItem" xml:space="preserve">
+    <value>{0:N0} 项</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>{0:N0} 项</value>
+  </data>
+  <data name="OneFile" xml:space="preserve">
+    <value>{0:N0} 个文件</value>
+  </data>
+  <data name="Files" xml:space="preserve">
+    <value>{0:N0} 个文件</value>
+  </data>
+  <data name="OneFolder" xml:space="preserve">
+    <value>{0:N0} 个文件夹</value>
+  </data>
+  <data name="Folders" xml:space="preserve">
+    <value>{0:N0} 个文件夹</value>
+  </data>
+  <data name="Allocated" xml:space="preserve">
+    <value>磁盘为这些文件分配了 {0} 的空间。</value>
+  </data>
+  <data name="PartlyAllocated" xml:space="preserve">
+    <value>已确认的分配空间为 {0}。另有 {1:N0} 个文件的分配空间无法确定。</value>
+  </data>
+  <data name="LinksDeduplicated" xml:space="preserve">
+    <value>有 {0:N0} 个硬链接指向已统计的文件，分配空间只算一次。</value>
+  </data>
+  <data name="AccountingNote" xml:space="preserve">
+    <value>容量条按逻辑大小统计，大文件优先计入所属文件夹。仅凭逻辑大小和分配空间，无法判断删除后能腾出多少空间。</value>
+  </data>
+  <data name="LabelWithSize" xml:space="preserve">
+    <value>{0}  {1}</value>
+  </data>
+  <data name="ByteSize" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="ReadyToScan" xml:space="preserve">
+    <value>可以开始扫描</value>
+  </data>
+  <data name="DriveFreeSpaceTitle" xml:space="preserve">
+    <value>{0}  可用空间</value>
+  </data>
+  <data name="DriveCapacity" xml:space="preserve">
+    <value>磁盘容量  {0}</value>
+  </data>
+  <data name="UsedSize" xml:space="preserve">
+    <value>已用  {0}</value>
+  </data>
+  <data name="Used" xml:space="preserve">
+    <value>已用</value>
+  </data>
+  <data name="Free" xml:space="preserve">
+    <value>可用</value>
+  </data>
+  <data name="ChooseFolderFirst" xml:space="preserve">
+    <value>请先选择文件夹，或输入文件夹路径。</value>
+  </data>
+  <data name="ScannedSize" xml:space="preserve">
+    <value>已扫描文件的总大小</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>正在扫描…</value>
+  </data>
+  <data name="ReadingFiles" xml:space="preserve">
+    <value>正在读取文件信息…</value>
+  </data>
+  <data name="PartialLogicalSize" xml:space="preserve">
+    <value>已扫描文件的逻辑大小</value>
+  </data>
+  <data name="LogicalFileSize" xml:space="preserve">
+    <value>文件的逻辑大小</value>
+  </data>
+  <data name="ScanScope" xml:space="preserve">
+    <value>扫描范围  {0}</value>
+  </data>
+  <data name="CancelledPartial" xml:space="preserve">
+    <value>扫描已取消 · 仅显示部分结果</value>
+  </data>
+  <data name="ScanComplete" xml:space="preserve">
+    <value>扫描完成</value>
+  </data>
+  <data name="ScanDuration" xml:space="preserve">
+    <value>{0}  ·  用时 {1:0.00} 秒</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>扫描失败</value>
+  </data>
+  <data name="CannotScanHere" xml:space="preserve">
+    <value>无法扫描此位置</value>
+  </data>
+  <data name="CheckScanPath" xml:space="preserve">
+    <value>扫描失败。请检查路径是否正确，以及是否有访问权限。</value>
+  </data>
+  <data name="TileMode" xml:space="preserve">
+    <value>图块</value>
+  </data>
+  <data name="EmptyMap" xml:space="preserve">
+    <value>在上方选择磁盘，点击“全盘扫描”。如果只想扫描一个文件夹，请在“概览”中选择文件夹并开始扫描。</value>
+  </data>
+  <data name="ZeroSizeMap" xml:space="preserve">
+    <value>这里没有占用空间的文件或文件夹。切换到“列表”即可查看。</value>
+  </data>
+  <data name="CancelledEmptyMap" xml:space="preserve">
+    <value>扫描已取消，这里还没有可显示的结果。</value>
+  </data>
+  <data name="EmptyFolder" xml:space="preserve">
+    <value>没有读到任何文件或文件夹。</value>
+  </data>
+  <data name="ReadingPath" xml:space="preserve">
+    <value>正在读取 {0}…</value>
+  </data>
+  <data name="MapExplanation" xml:space="preserve">
+    <value>图块大小反映文件和文件夹的逻辑大小。扫描会跳过受保护或无法访问的位置。</value>
+  </data>
+  <data name="DriveScanScope" xml:space="preserve">
+    <value>全盘扫描 {0}</value>
+  </data>
+  <data name="FolderScanScope" xml:space="preserve">
+    <value>文件夹扫描</value>
+  </data>
+  <data name="ReadOnlyMapEntry" xml:space="preserve">
+    <value>空间分布图中的只读项。</value>
+  </data>
+  <data name="RevealFailed" xml:space="preserve">
+    <value>无法在资源管理器中查看</value>
+  </data>
+  <data name="FolderReadCancelled" xml:space="preserve">
+    <value>已取消读取文件夹。</value>
+  </data>
+  <data name="FolderReadComplete" xml:space="preserve">
+    <value>文件夹读取完成  ·  用时 {0:0.00} 秒</value>
+  </data>
+  <data name="CannotReadHere" xml:space="preserve">
+    <value>无法读取这个文件夹。</value>
+  </data>
+  <data name="FolderReadFailed" xml:space="preserve">
+    <value>无法读取文件夹</value>
+  </data>
+  <data name="SavingSnapshot" xml:space="preserve">
+    <value>扫描完成，正在保存到时间线…</value>
+  </data>
+  <data name="SnapshotSaved" xml:space="preserve">
+    <value>扫描完成  ·  用时 {0:0.00} 秒  ·  已保存到时间线</value>
+  </data>
+  <data name="SnapshotFailed" xml:space="preserve">
+    <value>扫描完成，但未能保存记录。请到“时间线”查看原因。</value>
+  </data>
+  <data name="NoDriveSelected" xml:space="preserve">
+    <value>尚未选择磁盘。</value>
+  </data>
+  <data name="SelectDriveTitle" xml:space="preserve">
+    <value>查看扫描记录</value>
+  </data>
+  <data name="SelectDriveMessage" xml:space="preserve">
+    <value>在右上角选择要查看的磁盘。</value>
+  </data>
+  <data name="LoadingHistory" xml:space="preserve">
+    <value>正在加载时间线</value>
+  </data>
+  <data name="LoadingSnapshots" xml:space="preserve">
+    <value>正在读取这个磁盘的扫描记录。</value>
+  </data>
+  <data name="HistoryReadFailed" xml:space="preserve">
+    <value>无法读取扫描记录</value>
+  </data>
+  <data name="Cancelling" xml:space="preserve">
+    <value>正在取消，等待当前文件操作结束…</value>
+  </data>
+  <data name="SortAscending" xml:space="preserve">
+    <value>大小 ↑</value>
+  </data>
+  <data name="NotScanned" xml:space="preserve">
+    <value>尚未扫描</value>
+  </data>
+  <data name="NoMatches" xml:space="preserve">
+    <value>没有匹配的结果</value>
+  </data>
+  <data name="StartWithFolder" xml:space="preserve">
+    <value>先选一个文件夹</value>
+  </data>
+  <data name="ScanCancelled" xml:space="preserve">
+    <value>扫描已取消</value>
+  </data>
+  <data name="NoFindings" xml:space="preserve">
+    <value>没有找到符合条件的文件或文件夹</value>
+  </data>
+  <data name="TryAnotherQuery" xml:space="preserve">
+    <value>换个名称或路径试试。</value>
+  </data>
+  <data name="ResultsInstructions" xml:space="preserve">
+    <value>在“概览”中选择本地文件夹，点击“开始扫描”，结果就会显示在这里。</value>
+  </data>
+  <data name="PartialResultsOnly" xml:space="preserve">
+    <value>这里只显示取消扫描前找到的结果。</value>
+  </data>
+  <data name="MatchingItemsOnly" xml:space="preserve">
+    <value>这里只列出符合识别规则的结果。</value>
+  </data>
+  <data name="ClearSearch" xml:space="preserve">
+    <value>清除搜索</value>
+  </data>
+  <data name="ItemsFound" xml:space="preserve">
+    <value>发现 {0}</value>
+  </data>
+  <data name="PartialItemsFound" xml:space="preserve">
+    <value>发现 {0}（部分结果）</value>
+  </data>
+  <data name="PartialResults" xml:space="preserve">
+    <value>部分结果</value>
+  </data>
+  <data name="MapUsage" xml:space="preserve">
+    <value>共 {0:N0} 项  ·  逻辑大小 {1}</value>
+  </data>
+  <data name="MapReadCounts" xml:space="preserve">
+    <value>已读取 {0}、{1}  ·  跳过 {2:N0} 项</value>
+  </data>
+  <data name="NextDrive" xml:space="preserve">
+    <value>下次全盘扫描  {0}</value>
+  </data>
+  <data name="SnapshotError" xml:space="preserve">
+    <value>上次全盘扫描的记录未能保存。{0}</value>
+  </data>
+  <data name="LegacyHistory" xml:space="preserve">
+    <value>有 {0:N0} 条旧记录缺少卷标识，已保留，但未合并到当前磁盘的时间线</value>
+  </data>
+  <data name="HistorySummary" xml:space="preserve">
+    <value>{0}  ·  共 {1:N0} 天的手动扫描记录</value>
+  </data>
+  <data name="ScanStats" xml:space="preserve">
+    <value>{0}  ·  跳过 {1:N0} 项</value>
+  </data>
+  <data name="ResultCount" xml:space="preserve">
+    <value>{0}  ·  {1}</value>
+  </data>
+  <data name="SelectedItem" xml:space="preserve">
+    <value>{0}  ·  {1}  ·  {2}</value>
+  </data>
+  <data name="DetailSeparator" xml:space="preserve">
+    <value>  ·  </value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="NoHistory" xml:space="preserve">
+    <value>还没有扫描记录</value>
+  </data>
+  <data name="NoHistoryMessage" xml:space="preserve">
+    <value>完成一次全盘扫描后，这里会显示各类别占用的空间和磁盘剩余空间。
+每天只保留最后一次成功扫描的记录。</value>
+  </data>
+  <data name="SingleScanHint" xml:space="preserve">
+    <value>目前只有一天的记录。改天再做一次全盘扫描，就能对比空间变化。</value>
+  </data>
+  <data name="HistoryHint" xml:space="preserve">
+    <value>图中按扫描日期显示各类别的逻辑大小。每页的刻度相同，点击日期可查看明细。</value>
+  </data>
+  <data name="DayRange" xml:space="preserve">
+    <value>{0}–{1} / {2} 天</value>
+  </data>
+  <data name="LogicalSize" xml:space="preserve">
+    <value>逻辑大小  {0}</value>
+  </data>
+  <data name="FreeSize" xml:space="preserve">
+    <value>可用  {0}</value>
+  </data>
+  <data name="VolumeCapacity" xml:space="preserve">
+    <value>磁盘容量  {0}</value>
+  </data>
+  <data name="FirstScanHint" xml:space="preserve">
+    <value>这是最早的一次扫描，没有更早的记录可供对比。</value>
+  </data>
+  <data name="NoChange" xml:space="preserve">
+    <value>持平</value>
+  </data>
+  <data name="TileHelp" xml:space="preserve">
+    <value>{0}，{1}</value>
+  </data>
+  <data name="TileTip" xml:space="preserve">
+    <value>{0}  ·  {1}
+{2}</value>
+  </data>
+  <data name="DayDetails" xml:space="preserve">
+    <value>{0:d} 的明细</value>
+  </data>
+  <data name="PreviousScan" xml:space="preserve">
+    <value>下方列出各类别自上次扫描（{0:d}）以来的变化，变化幅度最大的排在最前面。</value>
+  </data>
+  <data name="DayFreeSpace" xml:space="preserve">
+    <value>{0:d}   {1}</value>
+  </data>
+  <data name="DaySummary" xml:space="preserve">
+    <value>{0:d}  {1}</value>
+  </data>
+  <data name="DayTip" xml:space="preserve">
+    <value>{0:d}   {1}
+{2}</value>
+  </data>
+  <data name="SizeIncrease" xml:space="preserve">
+    <value>+{0}</value>
+  </data>
+  <data name="SizeDecrease" xml:space="preserve">
+    <value>−{0}</value>
+  </data>
+  <data name="NoValue" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="BackToOverview" xml:space="preserve">
+    <value>返回概览</value>
+  </data>
+  <data name="LanguageTag" xml:space="preserve">
+    <value>zh-Hans</value>
+  </data>
+</root>
