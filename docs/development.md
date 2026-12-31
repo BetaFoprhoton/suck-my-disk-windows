@@ -24,6 +24,8 @@ Choose a folder on a local fixed or removable drive. Use **Scan drive** for a vo
 
 The scanner flags files of at least 512 MiB, common build and dependency folders, developer caches, model folders, and possible sequences of 12 or more numbered images. It uses names, paths, and metadata. It doesn’t inspect file contents or Git tracking status.
 
+The Projects view groups `__pycache__` folders by the nearest project marker in the scan. Paths without a marker share an unassigned group. Type filters and search apply to individual folders before grouping. Cleanup uses only checked folders, never the group’s parent path.
+
 ### Sizes
 
 Charts count logical bytes per path. The allocation total counts each file ID once per volume, including hard links. It covers the main data stream and reports unknown allocations separately. Shared blocks and links outside the scan can affect how much space deletion frees.
@@ -31,6 +33,12 @@ Charts count logical bytes per path. The allocation total counts each file ID on
 ### History
 
 Snapshots live in `%LOCALAPPDATA%\SuckMyDisk.Windows\space-timeline.json`. A volume GUID and serial number keep history together across drive letter changes. Legacy entries with only a letter stay separate. Cancelling leaves partial results on screen without saving a snapshot.
+
+### Recycle Bin
+
+Only the Projects and Dev cache views offer cleanup. The scanner records eligible dependency, build output and cache directories on local fixed drives. Scan roots, incomplete directories, paths identified only by NuGet environment variables and cancelled scans are excluded. Changing the filter clears hidden selections.
+
+After confirmation, each folder is rescanned and its identity and metadata checked before the Windows shell moves it with `ITransferSource.RecycleItem`. A concurrent change is still possible. There is no fallback to permanent deletion. Failures are listed by path. A batch with successful moves triggers one refresh and leaves timeline snapshots untouched.
 
 ### Limitations
 
@@ -40,6 +48,8 @@ A rename during a scan can make a displayed path stale or cause a file to be mis
 
 `Services` handles scanning, classification, and history. `Models` and `ViewModels` supply data to WPF views in `Views` and the treemap in `Controls`. Rescans revalidate cached directory identities. Fixed drives that report no seek penalty use up to four concurrent directory checks.
 
-The app follows the Windows display language at startup. Simplified Chinese uses `Resources/Localization/Strings.zh-Hans.resx` and other languages fall back to English in `Strings.resx`. Numbers and dates follow regional settings.
+Preferences are stored in `%LOCALAPPDATA%\SuckMyDisk.Windows\settings.json`. Turning off daily snapshots preserves existing history. Missing or unreadable settings files restore the defaults at startup.
 
-To add a language, copy the default file to `Strings.<language-tag>.resx`, set `LanguageTag`, and extend `SuckMyDisk.Tests/LocalizationTests.cs`. Preserve keys and format placeholders such as `{1:N0}`. Keep satellite resource DLLs with multi-file builds.
+The app follows the Windows display language unless you choose a language in Settings. Simplified Chinese uses `Resources/Localization/Strings.zh-Hans.resx` and other languages fall back to English in `Strings.resx`. Numbers and dates follow regional settings.
+
+To add a language, copy the default file to `Strings.<language-tag>.resx`, set `LanguageTag`, register the language in `AppSettings`, `SettingsStore`, and `SettingsPanel`, and extend `SuckMyDisk.Tests/LocalizationTests.cs`. Preserve keys and format placeholders such as `{1:N0}`. Keep satellite resource DLLs with multi-file builds.

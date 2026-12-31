@@ -292,13 +292,13 @@
     <value>时间线</value>
   </data>
   <data name="TimelineDescription" xml:space="preserve">
-    <value>每次全盘扫描成功后，时间线会保留当天最新的记录。你可以对比各类别的逻辑大小和磁盘可用空间的变化。</value>
+    <value>按日期对比各类别的逻辑大小和磁盘可用空间的变化。</value>
   </data>
   <data name="Projects" xml:space="preserve">
     <value>项目</value>
   </data>
   <data name="ProjectsDescription" xml:space="preserve">
-    <value>扫描项目时，只有在上级目录中找到项目标记文件，程序才会把 bin、obj 等文件夹归到这里。如果你直接选中这些文件夹，程序会跳过这一步。里面的文件未必都能重新生成。</value>
+    <value>按类型筛选或搜索路径。清理前，请确认能重新构建或安装依赖。</value>
   </data>
   <data name="ProjectsCaption" xml:space="preserve">
     <value>依赖与构建产物</value>
@@ -316,7 +316,7 @@
     <value>开发缓存</value>
   </data>
   <data name="CacheDescription" xml:space="preserve">
-    <value>这些文件夹位于开发工具常用的缓存路径。项目可能还在使用其中的 NuGet 包、npm 包或其他依赖。</value>
+    <value>先关闭正在使用缓存的开发工具。清理后，下次构建可能需要重新下载依赖。</value>
   </data>
   <data name="CacheCaption" xml:space="preserve">
     <value>NuGet、npm 等缓存</value>
@@ -623,7 +623,7 @@
 每天只保留最后一次成功扫描的记录。</value>
   </data>
   <data name="SingleScanHint" xml:space="preserve">
-    <value>目前只有一天的记录。改天再做一次全盘扫描，就能对比空间变化。</value>
+    <value>目前只有一天的记录。至少需要两天的记录才能对比空间变化。</value>
   </data>
   <data name="HistoryHint" xml:space="preserve">
     <value>图中按扫描日期显示各类别的逻辑大小。每页的刻度相同，点击日期可查看明细。</value>
@@ -683,5 +683,176 @@
   </data>
   <data name="LanguageTag" xml:space="preserve">
     <value>zh-Hans</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="SettingsTip" xml:space="preserve">
+    <value>设置（Ctrl+,）</value>
+  </data>
+  <data name="SettingsLanguage" xml:space="preserve">
+    <value>界面语言</value>
+  </data>
+  <data name="LanguageHelp" xml:space="preserve">
+    <value>下次打开程序时生效。</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="LanguageEnglish" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="LanguageChinese" xml:space="preserve">
+    <value>简体中文</value>
+  </data>
+  <data name="DefaultMapView" xml:space="preserve">
+    <value>空间分布默认视图</value>
+  </data>
+  <data name="MapViewHint" xml:space="preserve">
+    <value>每次扫描后，先用这个视图显示结果。</value>
+  </data>
+  <data name="AfterScan" xml:space="preserve">
+    <value>全盘扫描完成后</value>
+  </data>
+  <data name="OpenDiskMap" xml:space="preserve">
+    <value>打开空间分布</value>
+  </data>
+  <data name="OpenDiskMapHint" xml:space="preserve">
+    <value>关闭后停留在“概览”。</value>
+  </data>
+  <data name="SaveHistory" xml:space="preserve">
+    <value>保存到时间线</value>
+  </data>
+  <data name="SaveHistoryHint" xml:space="preserve">
+    <value>关闭后仍可查看已有记录。</value>
+  </data>
+  <data name="HistoryDisabled" xml:space="preserve">
+    <value>时间线记录已关闭。要保存后续扫描结果，请在设置中开启“保存到时间线”。</value>
+  </data>
+  <data name="SavePreferences" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="DismissSettings" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="RestoreDefaults" xml:space="preserve">
+    <value>恢复默认设置</value>
+  </data>
+  <data name="SettingsWriteError" xml:space="preserve">
+    <value>无法保存设置。请检查本地应用数据目录的写入权限后重试。</value>
+  </data>
+  <data name="LanguagePending" xml:space="preserve">
+    <value>设置已保存。重新打开程序后将使用新语言。</value>
+  </data>
+  <data name="SettingsSaved" xml:space="preserve">
+    <value>设置已保存</value>
+  </data>
+  <data name="Recycle" xml:space="preserve">
+    <value>移到回收站</value>
+  </data>
+  <data name="RecycleTitle" xml:space="preserve">
+    <value>将勾选的文件夹移到回收站？</value>
+  </data>
+  <data name="RecycleRefresh" xml:space="preserve">
+    <value>清理后会自动重新扫描。回收站里的文件仍会占用磁盘空间。</value>
+  </data>
+  <data name="RecycleChanged" xml:space="preserve">
+    <value>扫描后内容有变化，请重新扫描并核对结果。</value>
+  </data>
+  <data name="RecycleSkipped" xml:space="preserve">
+    <value>文件夹里有无法核对的项目。请在资源管理器中查看。</value>
+  </data>
+  <data name="RecycleProtected" xml:space="preserve">
+    <value>这个文件夹不在可清理范围内。</value>
+  </data>
+  <data name="RecycleFailed" xml:space="preserve">
+    <value>Windows 未能确认移动结果。请检查原位置和回收站，再重新扫描。</value>
+  </data>
+  <data name="RecycleChecking" xml:space="preserve">
+    <value>正在核对文件夹… {0} / {1}</value>
+  </data>
+  <data name="RecycleMoving" xml:space="preserve">
+    <value>正在移到回收站… {0} / {1}</value>
+  </data>
+  <data name="RecycleDone" xml:space="preserve">
+    <value>已将 {0}移到回收站，扫描结果已更新。</value>
+  </data>
+  <data name="RecyclePartial" xml:space="preserve">
+    <value>已移到回收站。请重新扫描以更新统计。</value>
+  </data>
+  <data name="RecycleClose" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="RecycleCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="SelectVisible" xml:space="preserve">
+    <value>全选当前结果</value>
+  </data>
+  <data name="RecycleSelection" xml:space="preserve">
+    <value>清理所选</value>
+  </data>
+  <data name="RecycleSummary" xml:space="preserve">
+    <value>已选 {0} · {1}</value>
+  </data>
+  <data name="RecycleProject" xml:space="preserve">
+    <value>请核对路径。文件夹里的所有内容都会移走，包括你改过的文件。之后可能需要重新安装依赖或构建项目。</value>
+  </data>
+  <data name="RecycleCache" xml:space="preserve">
+    <value>多个项目可能共用这些缓存。请先关闭相关工具，清理后可能需要联网重新下载依赖。</value>
+  </data>
+  <data name="RecycleReport" xml:space="preserve">
+    <value>清理结果</value>
+  </data>
+  <data name="RecycleCounts" xml:space="preserve">
+    <value>已移走 {0} 个 · 未成功 {1} 个 · 未处理 {2} 个</value>
+  </data>
+  <data name="RecycleStopped" xml:space="preserve">
+    <value>已停止清理。之前移走的文件夹可从回收站还原。</value>
+  </data>
+  <data name="CleanupRoot" xml:space="preserve">
+    <value>扫描起点只能查看。请扫描它的上级文件夹，查看这个目录能否清理。</value>
+  </data>
+  <data name="CleanupReadOnly" xml:space="preserve">
+    <value>这些目录只能查看。只有本地固定磁盘上识别出的标准目录，且内部没有跳过项，才能清理。</value>
+  </data>
+  <data name="ProjectTypeFilter" xml:space="preserve">
+    <value>项目目录类型</value>
+  </data>
+  <data name="AllProjectTypes" xml:space="preserve">
+    <value>全部类型</value>
+  </data>
+  <data name="PythonBytecode" xml:space="preserve">
+    <value>Python 字节码</value>
+  </data>
+  <data name="PythonEnvironment" xml:space="preserve">
+    <value>Python 虚拟环境</value>
+  </data>
+  <data name="NodeDependencies" xml:space="preserve">
+    <value>Node.js 依赖</value>
+  </data>
+  <data name="WebOutput" xml:space="preserve">
+    <value>Next.js / Nuxt</value>
+  </data>
+  <data name="BuildOutput" xml:space="preserve">
+    <value>构建产物</value>
+  </data>
+  <data name="TestCache" xml:space="preserve">
+    <value>pytest 缓存</value>
+  </data>
+  <data name="CoverageOutput" xml:space="preserve">
+    <value>测试覆盖率</value>
+  </data>
+  <data name="UnassignedProject" xml:space="preserve">
+    <value>未归属项目</value>
+  </data>
+  <data name="UnassignedBytecode" xml:space="preserve">
+    <value>没找到项目标记，展开查看各个缓存目录。</value>
+  </data>
+  <data name="BytecodeDescription" xml:space="preserve">
+    <value>按类型筛选或搜索路径。展开 Python 字节码分组，可查看每个 __pycache__ 目录。</value>
+  </data>
+  <data name="RecycleBytecode" xml:space="preserve">
+    <value>只会移走上面列出的 __pycache__ 文件夹及其内容，保留所属项目。下次运行时，Python 可以重新生成字节码。</value>
   </data>
 </root>

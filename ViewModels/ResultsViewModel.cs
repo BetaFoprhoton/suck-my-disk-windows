@@ -1,3 +1,4 @@
+using System.Collections;
 using System.ComponentModel;
 using System.Windows.Data;
 
@@ -9,14 +10,64 @@ internal sealed class ResultsViewModel(Row[] rows)
     public string Query { get; private set; } = "";
     public bool Ascending { get; private set; }
 
-    public void Search(string text)
+    public ProjectType? Type { get; private set; }
+    public BytecodeGroup[] Groups { get; private set; } = [];
+    public long FilteredBytes { get; private set; }
+    private object[] _topLevel = [];
+
+    public bool Search(string text, ProjectType? type = null)
     {
         var query = text.Trim();
-        if (StringComparer.OrdinalIgnoreCase.Equals(query, Query)) return;
+        if (type == Type && StringComparer.OrdinalIgnoreCase.Equals(query, Query)) return false;
         Query = query;
-        Items.Filter = query.Length == 0 ? null : item => item is Row row &&
+        Type = type;
+        Items.Filter = query.Length == 0 && type is null ? null : item => item is Row row &&
+            (type is null || row.ProjectType == type) &&
             (row.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
              row.Path.Contains(query, StringComparison.OrdinalIgnoreCase));
+        foreach (Row row in Items.SourceCollection)
+            if (row.IsChecked && !Items.PassesFilter(row)) row.IsChecked = false;
+        return true;
+    }
+
+    // Keep the filtered leaf view for totals and cleanup. Flatten expanded groups
+    // into one virtualized list so a large Python installation stays scrollable.
+    public IEnumerable ProjectRows()
+    {
+        var expanded = Groups.Where(group => group.Expanded).Select(group => group.ProjectRoot).ToHashSet();
+        var folders = Items.Cast<Row>().ToArray();
+        FilteredBytes = folders.Aggregate(0L, (sum, row) => DiskScanner.AddSaturating(sum, row.Bytes));
+        Groups = folders.Where(row => row.ProjectType == ProjectType.PythonBytecode)
+            .GroupBy(row => row.Item.ProjectRoot, StringComparer.Ordinal)
+            .Where(group => group.Count() > 1)
+            .Select(group => new BytecodeGroup(group.Key, group.ToArray())).ToArray();
+        foreach (var row in folders) row.IsGroupMember = false;
+        if (Groups.Length == 0)
+        {
+            _topLevel = [];
+            return Items;
+        }
+
+        foreach (var group in Groups)
+        {
+            group.Expanded = expanded.Contains(group.ProjectRoot);
+            foreach (var row in group.Members) row.IsGroupMember = true;
+        }
+        var entries = folders.Where(row => !row.IsGroupMember).Cast<object>().Concat(Groups);
+        static long Size(object entry) => entry is Row row ? row.Bytes : ((BytecodeGroup)entry).Bytes;
+        _topLevel = (Ascending ? entries.OrderBy(Size) : entries.OrderByDescending(Size)).ToArray();
+        return DisplayRows();
+    }
+
+    public object[] DisplayRows()
+    {
+        var result = new List<object>(_topLevel.Length);
+        foreach (var entry in _topLevel)
+        {
+            result.Add(entry);
+            if (entry is BytecodeGroup { Expanded: true } group) result.AddRange(group.Members);
+        }
+        return result.ToArray();
     }
 
     public void ToggleSort()

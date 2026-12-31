@@ -31,7 +31,7 @@
                 <DockPanel LastChildFill="True">
                     <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" x:Name="Navigation">
                         <TextBlock x:Name="RangeLabel" VerticalAlignment="Center" Style="{StaticResource Caption}" Margin="0,0,8,0"/>
-                        <ComboBox x:Name="DateJump" Width="119" Height="28" FontSize="13" VerticalContentAlignment="Center"
+                        <ComboBox x:Name="DateJump" Width="138" Height="32" FontSize="13" VerticalContentAlignment="Center"
                                   ToolTip="{x:Static local:Strings.JumpToDate}" AutomationProperties.Name="{x:Static local:Strings.JumpToDate}"
                                   SelectionChanged="DateJump_SelectionChanged" MaxDropDownHeight="260"
                                   ScrollViewer.CanContentScroll="True" VirtualizingPanel.VirtualizationMode="Recycling">

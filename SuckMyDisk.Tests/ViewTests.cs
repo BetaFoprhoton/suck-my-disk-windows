@@ -4,6 +4,8 @@ using System.Windows.Automation;
 using System.Windows.Automation.Peers;
 using System.Windows.Automation.Provider;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
@@ -79,8 +81,44 @@ internal static partial class Program
         {
             InCulture("en-US", "en-US", () => TestWindow("Start scan", "Projects"));
             InCulture("zh-CN", "zh-CN", () => TestWindow("开始扫描", "项目"));
+            InCulture("en-US", "en-US", SettingsPanelIntegration);
+            CheckScrollBars();
+            InCulture("zh-CN", "zh-CN", RecycleWindow);
+            InCulture("zh-CN", "zh-CN", ProjectWindow);
         }
         finally { app.Shutdown(); }
+    }
+
+    private static void CheckScrollBars()
+    {
+        var viewer = new ScrollViewer
+        {
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+            Content = new Border { Width = 1600, Height = 1200 }
+        };
+        var size = new Size(400, 300);
+        viewer.Measure(size);
+        viewer.Arrange(new Rect(size));
+        viewer.UpdateLayout();
+
+        foreach (var orientation in new[] { Orientation.Vertical, Orientation.Horizontal })
+        {
+            var vertical = orientation == Orientation.Vertical;
+            var bar = (ScrollBar)viewer.Template.FindName($"PART_{orientation}ScrollBar", viewer);
+            var track = (Track)bar.Template.FindName("PART_Track", bar);
+            Check(track.Orientation == orientation && track.IsDirectionReversed == vertical, $"direction {orientation}");
+            Check(track.ViewportSize > 0 && track.Maximum > 0 && track.Thumb.ActualWidth > 0 &&
+                  track.Thumb.ActualHeight > 0, $"scroll range {orientation}");
+            var thickness = vertical ? track.Thumb.ActualWidth : track.Thumb.ActualHeight;
+            Check(Math.Abs(thickness - 15) < 1 && track.ValueFromDistance(10, 10) > 0, $"thumb size and drag direction {orientation}");
+            double Offset() => vertical ? viewer.VerticalOffset : viewer.HorizontalOffset;
+            static void Page(RepeatButton part) => ((RoutedCommand)part.Command).Execute(null, part);
+            Page(track.IncreaseRepeatButton);
+            PumpUntil(() => Offset() > 0 && track.Value == Offset());
+            Page(track.DecreaseRepeatButton);
+            PumpUntil(() => Offset() == 0 && track.Value == 0);
+        }
     }
 
     private static void CheckDriveTemplate(MainWindow window)
@@ -99,7 +137,7 @@ internal static partial class Program
 
     private static void TestWindow(string startScan, string projects)
     {
-        var window = new MainWindow();
+        var window = new MainWindow(new SettingsStore(Local(startScan + ".json")));
         try
         {
             Check(Equals(window.ScanButton.Content, startScan) && window.ScanHeading.Text == Strings.ChooseScanFolder,

@@ -14,4 +14,6 @@
     <SolidColorBrush x:Key="MapCache" Color="#F9BB86"/>
     <SolidColorBrush x:Key="MapModel" Color="#D98CE7"/>
     <SolidColorBrush x:Key="MapLargeFile" Color="#C9B3A3"/>
+    <Geometry x:Key="SettingsIcon">M10,2 H14 L14.8,4.7 L16.7,5.5 L19.2,4.2 L21.8,7 L20.5,9.3 L21.1,11 L23,11.6 V14.4 L20.7,15.2 L19.8,17.1 L20.8,19.1 L18,21.6 L15.7,20.3 L14.1,21 L13.6,23 H10.4 L9.8,21 L8.2,20.3 L5.9,21.6 L3.2,19.1 L4.2,17.1 L3.3,15.2 L1,14.4 V11.6 L2.9,11 L3.5,9.3 L2.2,7 L4.8,4.2 L7.3,5.5 L9.2,4.7 Z M16,12.5 A4,4 0 1 1 8,12.5 A4,4 0 1 1 16,12.5</Geometry>
+    <Geometry x:Key="TrashIcon">M3,6 H21 M9,6 V3 H15 V6 M5,6 L6,20 Q6,21 7,21 H17 Q18,21 18,20 L19,6 M10,10 V17 M14,10 V17</Geometry>
 </ResourceDictionary>

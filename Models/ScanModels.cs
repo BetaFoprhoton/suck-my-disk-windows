@@ -5,6 +5,9 @@ public enum FindingKind { ProjectOutput, DeveloperCache, ModelData, FrameSequenc
 public sealed record DiskFinding(string Name, string Path, FindingKind Kind, long Bytes,
     DateTime LastWriteTime, long FileCount, bool IsDirectory, string Note)
 {
+    internal ItemStamp Stamp { get; init; }
+    // Display context only. This folder is never a cleanup target for its children.
+    internal string? ProjectRoot { get; init; }
     // A large file can also be part of a folder aggregate.
     public bool IncludedInFolder { get; init; }
     public string KindLabel => Kind switch
@@ -30,6 +33,8 @@ public sealed record DiskBrowseEntry(string Name, string Path, long Bytes, Findi
 public sealed record ScanResult(string RootPath, IReadOnlyList<DiskFinding> Findings,
     long Files, long Bytes, long Directories, long Skipped, bool WasCancelled, TimeSpan Elapsed)
 {
+    internal ItemStamp Stamp { get; init; }
+    internal IReadOnlySet<DiskFinding> CleanupCandidates { get; init; } = new HashSet<DiskFinding>();
     public VolumeIdentity? Volume { get; init; }
     public AllocationSummary Allocation { get; init; }
     public SkipSummary SkipDetails { get; init; } = new();

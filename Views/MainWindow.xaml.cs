@@ -1,4 +1,5 @@
 using System.Windows.Threading;
+using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Automation;
@@ -15,7 +16,10 @@ namespace SuckMyDisk.Windows;
 
 public partial class MainWindow : Window
 {
-    private MainViewModel _model = new();
+    private readonly SettingsStore _settingsStore;
+    private AppSettings _settings;
+    private readonly string _startupLanguage;
+    private MainViewModel _model;
     private ResultsViewModel? _results;
     private readonly DispatcherTimer _searchDelay = new() { Interval = TimeSpan.FromMilliseconds(200) };
     private DriveOption[] _drives = [];
@@ -29,10 +33,20 @@ public partial class MainWindow : Window
     private ListCollectionView? _view => _results?.Items;
     private bool _isVolumeScan;
 
-    public MainWindow()
+    public MainWindow() : this(SettingsStore.ForCurrentUser()) { }
+
+    internal MainWindow(SettingsStore settingsStore, Action<string, Action>? moveToBin = null)
     {
+        _moveToBin = moveToBin ?? WindowsRecycleBin.Move;
+        _settingsStore = settingsStore;
+        _settings = settingsStore.Load();
+        _startupLanguage = _settings.Language;
+        _mapListMode = _settings.ListView;
+        CultureInfo.CurrentUICulture = _settings.ResolveLanguage(CultureInfo.CurrentUICulture);
+        _model = new();
         Language = System.Windows.Markup.XmlLanguage.GetLanguage(Strings.LanguageTag);
         InitializeComponent();
+        Preferences.CloseRequested += CloseSettings;
         _searchDelay.Tick += (_, _) => ApplySearch();
         DiskTiles.Activated += async entry => await OpenMapEntry(entry);
         SetPages(_model);
@@ -43,8 +57,45 @@ public partial class MainWindow : Window
             DriveList.ItemsSource = _drives;
             VolumePicker.ItemsSource = _drives;
             VolumePicker.SelectedIndex = _drives.Length == 0 ? -1 : 0;
+            VolumePicker.IsEnabled = VolumeStart.IsEnabled = _drives.Length > 0;
             ShowDrive();
         };
+    }
+
+    private void Settings_Click(object sender, RoutedEventArgs e)
+    {
+        if (_scan is not null || Preferences.Visibility == Visibility.Visible) return;
+        Preferences.Edit(_settings);
+        Sidebar.IsEnabled = Workspace.IsEnabled = false;
+        Preferences.Visibility = Visibility.Visible;
+        Preferences.LanguagePicker.Focus();
+    }
+
+    private void CloseSettings(AppSettings? updated)
+    {
+        if (updated is not null)
+        {
+            if (!_settingsStore.TrySave(updated))
+            {
+                Preferences.SaveError.Visibility = Visibility.Visible;
+                Preferences.Save.Focus();
+                return;
+            }
+
+            var previous = _settings;
+            _settings = updated;
+            if (previous.ListView != updated.ListView)
+            {
+                _mapListMode = updated.ListView;
+                if (DiskView.Visibility == Visibility.Visible) DrawDiskMap();
+            }
+            if (previous.SaveHistory != updated.SaveHistory && TimelineView.Visibility == Visibility.Visible)
+                _ = ShowTimelineAsync();
+            SetStatus(updated.Language == _startupLanguage ? Strings.SettingsSaved : Strings.LanguagePending, true);
+        }
+        Preferences.Visibility = Visibility.Collapsed;
+        Sidebar.IsEnabled = Workspace.IsEnabled = true;
+        SettingsButton.Focus();
     }
 
     private void DriveButton_Click(object sender, RoutedEventArgs e)
@@ -161,7 +212,8 @@ public partial class MainWindow : Window
         ShowSegments([new(Strings.Used, drive.Total - drive.Free, "#3386F9"), new(Strings.Free, drive.Free, "#DDE2EB")]);
     }
 
-    private async Task StartScan(string path, bool wholeVolume = false, RescanCache? previous = null)
+    private async Task StartScan(string path, bool wholeVolume = false, RescanCache? previous = null,
+        bool afterRecycle = false)
     {
         if (_scan is not null) return;
         if (path.Length == 0)
@@ -174,11 +226,15 @@ public partial class MainWindow : Window
         using var cancellation = new CancellationTokenSource();
         _scan = cancellation;
         _isVolumeScan = wholeVolume;
+        _mapListMode = _settings.ListView;
         if (wholeVolume) SelectVolume(path);
         _mapHistory.Clear();
         ClearDiskMap();
         _searchDelay.Stop();
+        CleanupBar.Visibility = Visibility.Collapsed;
         _results = null;
+        ProjectTypePicker.Visibility = Visibility.Collapsed;
+        ProjectTypePicker.ItemsSource = null;
         FindingsList.ItemsSource = null;
         ScanPathBox.Text = path;
         SetPages(new());
@@ -219,11 +275,10 @@ public partial class MainWindow : Window
             StatusStats.ToolTip = MainViewModel.SkipDetails(result.SkipDetails);
             var state = result.WasCancelled ? Strings.CancelledPartial : Strings.ScanComplete;
             SetStatus(string.Format(Strings.ScanDuration, state, result.Elapsed.TotalSeconds), true);
-            if (wholeVolume)
-            {
-                Navigation.SelectedIndex = 2;
-                if (!result.WasCancelled && !cancellation.IsCancellationRequested) await RecordTimelineAsync(result);
-            }
+            if (afterRecycle) return;
+            if (wholeVolume && _settings.OpenMap) Navigation.SelectedIndex = 2;
+            if (_settings.ShouldRecord(wholeVolume, result.WasCancelled || cancellation.IsCancellationRequested))
+                await RecordTimelineAsync(result);
         }
         catch (Exception ex) when (DiskScanner.IsFileSystemError(ex) || ex is NotSupportedException)
         {
@@ -457,14 +512,20 @@ public partial class MainWindow : Window
             return;
         }
         var root = drive.Root;
-        var saveNotice = _timelineSaveErrors.TryGetValue(root, out var error) ? string.Format(Strings.SnapshotError, error) : null;
+        var saveNotice = !_settings.SaveHistory ? Strings.HistoryDisabled :
+            _timelineSaveErrors.TryGetValue(root, out var error) ? string.Format(Strings.SnapshotError, error) : null;
         TimelineNotice.Text = DisplayText.JoinDetails(root, saveNotice);
         Timeline.ShowState(Strings.LoadingHistory, Strings.LoadingSnapshots);
         try
         {
             var history = await Task.Run(() => SpaceTimeline.ReadHistory(root));
             if (request != _timelineRequest || Navigation.SelectedIndex != 3) return;
-            Timeline.ShowHistory(history.Days);
+            if (history.Days.Count == 0 && !_settings.SaveHistory)
+            {
+                Timeline.ShowState(Strings.NoHistory, Strings.HistoryDisabled);
+                saveNotice = null;
+            }
+            else Timeline.ShowHistory(history.Days);
             var legacy = history.UnassignedDays == 0 ? null : string.Format(Strings.LegacyHistory, history.UnassignedDays);
             TimelineNotice.Text = DisplayText.JoinDetails(string.Format(Strings.HistorySummary, root, history.Days.Count), legacy, saveNotice);
         }
@@ -493,6 +554,7 @@ public partial class MainWindow : Window
     protected override void OnClosed(EventArgs e)
     {
         _scan?.Cancel();
+        _checkingRecycle?.Cancel();
         _searchDelay.Stop();
         base.OnClosed(e);
     }
@@ -500,7 +562,7 @@ public partial class MainWindow : Window
     private void SetScanning(bool scanning)
     {
         Navigation.IsEnabled = Cards.IsEnabled = BrowseButton.IsEnabled = ScanPathBox.IsEnabled = DriveList.IsEnabled = !scanning;
-        VolumeTools.IsEnabled = !scanning;
+        SettingsButton.IsEnabled = VolumeTools.IsEnabled = !scanning;
         UpdateMapControls();
         var scanInOverview = scanning && _drillPath is null;
         ScanProgressBar.IsIndeterminate = scanInOverview && SystemParameters.ClientAreaAnimation;
@@ -536,7 +598,10 @@ public partial class MainWindow : Window
         Results.Visibility = !home && !isDisk && !isTimeline ? Visibility.Visible : Visibility.Collapsed;
         SearchPanel.Visibility = HomeButton.Visibility = !home && !isDisk && !isTimeline ? Visibility.Visible : Visibility.Collapsed;
         _searchDelay.Stop();
+        CleanupBar.Visibility = Visibility.Collapsed;
         _results = null;
+        ProjectTypePicker.Visibility = Visibility.Collapsed;
+        ProjectTypePicker.ItemsSource = null;
         FindingsList.ItemsSource = null;
         SearchBox.Clear();
         if (home)
@@ -556,9 +621,26 @@ public partial class MainWindow : Window
         }
         CategoryDescription.Text = page.Description;
         ListHeadline.Text = _result is null ? page.Title : page.Size;
-        _results = new ResultsViewModel(_model.Rows(page.Kind));
+        var rows = _model.Rows(page.Kind);
+        if (page.Kind is FindingKind.ProjectOutput or FindingKind.DeveloperCache && _result is { } scan)
+        {
+            rows = rows.Select(row => new Row(row.Item, page, RecycleService.CanOffer(scan, row.Item))).ToArray();
+            if (page.Kind == FindingKind.ProjectOutput && rows.Any(row => row.ProjectType == ProjectType.PythonBytecode))
+                CategoryDescription.Text = Strings.BytecodeDescription;
+            if (rows.Length > 0 && !rows.Any(row => row.CanRecycle))
+                CategoryDescription.Text = scan.WasCancelled ? Strings.PartialResultsOnly :
+                    rows.Length == 1 && rows[0].Path.Equals(scan.RootPath, StringComparison.OrdinalIgnoreCase)
+                        ? Strings.CleanupRoot : Strings.CleanupReadOnly;
+        }
+        if (page.Kind == FindingKind.ProjectOutput && rows.Length > 0)
+        {
+            ProjectTypePicker.ItemsSource = ProjectTypes.Filters(rows);
+            ProjectTypePicker.SelectedIndex = 0;
+            ProjectTypePicker.Visibility = Visibility.Visible;
+        }
+        _results = new ResultsViewModel(rows);
         SortButton.Content = Strings.SortDescending;
-        FindingsList.ItemsSource = _results.Items;
+        FindingsList.ItemsSource = page.Kind == FindingKind.ProjectOutput ? _results.ProjectRows() : _results.Items;
         UpdateCount();
     }
 
@@ -574,8 +656,25 @@ public partial class MainWindow : Window
     {
         _searchDelay.Stop();
         if (_results is null) return;
-        _results.Search(SearchBox.Text);
+        if (_results.Search(SearchBox.Text, (ProjectTypePicker.SelectedItem as ProjectFilter)?.Type) &&
+            Navigation.SelectedItem is Page { Kind: FindingKind.ProjectOutput })
+            FindingsList.ItemsSource = _results.ProjectRows();
         UpdateCount();
+    }
+
+    private void ProjectTypePicker_SelectionChanged(object sender, SelectionChangedEventArgs e) => ApplySearch();
+
+    private void ToggleGroup_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { DataContext: BytecodeGroup group }) ToggleGroup(group);
+    }
+
+    private void ToggleGroup(BytecodeGroup group)
+    {
+        if (_results is null || !_results.Groups.Contains(group)) return;
+        group.Expanded = !group.Expanded;
+        FindingsList.ItemsSource = _results.DisplayRows();
+        FindingsList.ScrollIntoView(group);
     }
 
     private void Sort_Click(object sender, RoutedEventArgs e)
@@ -583,17 +682,23 @@ public partial class MainWindow : Window
         if (_results is null) return;
         _results.ToggleSort();
         SortButton.Content = _results.Ascending ? Strings.SortAscending : Strings.SortDescending;
-        var items = _results.Items;
-        if (!items.IsEmpty) FindingsList.ScrollIntoView(items.GetItemAt(0));
+        if (Navigation.SelectedItem is Page { Kind: FindingKind.ProjectOutput })
+            FindingsList.ItemsSource = _results.ProjectRows();
+        if (FindingsList.Items.Count > 0) FindingsList.ScrollIntoView(FindingsList.Items[0]);
     }
 
     private void UpdateCount()
     {
         if (_view is null) return;
-        ResultCountText.Text = _result is null ? Strings.NotScanned : string.Format(Strings.ResultCount, DisplayText.Items(_view.Count), _result.RootPath);
+        var projects = Navigation.SelectedItem is Page { Kind: FindingKind.ProjectOutput };
+        if (projects && _results is not null && _result is not null)
+            ListHeadline.Text = DiskScanner.FormatBytes(_results.FilteredBytes);
+        var count = projects ? DisplayText.Folders(_view.Count) : DisplayText.Items(_view.Count);
+        ResultCountText.Text = _result is null ? Strings.NotScanned : string.Format(Strings.ResultCount, count, _result.RootPath);
         ResultCountText.ToolTip = _result?.RootPath;
         EmptyPanel.Visibility = _view.IsEmpty ? Visibility.Visible : Visibility.Collapsed;
         SortButton.IsEnabled = _view.Count > 1;
+        UpdateCleanupBar();
         if (!_view.IsEmpty) return;
         var searching = _results?.Query.Length > 0;
         EmptyTitle.Text = searching ? Strings.NoMatches : _result is null ? Strings.StartWithFolder :
@@ -626,7 +731,12 @@ public partial class MainWindow : Window
     private void FindingsList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
     {
         if (e.ChangedButton == MouseButton.Left && e.OriginalSource is DependencyObject source &&
-            ItemsControl.ContainerFromElement(FindingsList, source) is ListBoxItem) RevealSelected();
+            ItemsControl.ContainerFromElement(FindingsList, source) is ListBoxItem container)
+        {
+            for (var current = source; current is Visual && current != container; current = VisualTreeHelper.GetParent(current))
+                if (current is CheckBox or Button) return;
+            RevealSelected();
+        }
     }
 
     private void RevealButton_Click(object sender, RoutedEventArgs e) => RevealSelected();
@@ -643,6 +753,23 @@ public partial class MainWindow : Window
 
     private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
     {
+        if (RecyclePanel.Visibility == Visibility.Visible)
+        {
+            if (e.Key == Key.Escape && RecycleCancel.IsEnabled)
+            {
+                RecycleCancel_Click(sender, e);
+                e.Handled = true;
+            }
+            return;
+        }
+        if (Preferences.Visibility == Visibility.Visible || ProjectTypePicker.IsDropDownOpen || VolumePicker.IsDropDownOpen || Timeline.DateJump.IsDropDownOpen)
+            return;
+        if (e.Key == Key.OemComma && Keyboard.Modifiers == ModifierKeys.Control)
+        {
+            Settings_Click(sender, e);
+            e.Handled = true;
+            return;
+        }
         if (e.Key == Key.Escape && _scan is not null &&
             (_drillPath is not null ? StopDrill.IsEnabled : CancelButton.IsEnabled)) CancelButton_Click(sender, e);
         else if (_scan is not null) return;
@@ -658,7 +785,11 @@ public partial class MainWindow : Window
         }
         else if (e.Key == Key.Escape && SearchBox.IsKeyboardFocused) SearchBox.Clear();
         else if (e.Key == Key.Enter && ScanPathBox.IsKeyboardFocused) ScanButton_Click(sender, e);
-        else if (e.Key == Key.Enter && FindingsList.IsKeyboardFocusWithin) RevealSelected();
+        else if (e.Key == Key.Enter && FindingsList.IsKeyboardFocusWithin && Keyboard.FocusedElement is not (Button or CheckBox))
+        {
+            if (FindingsList.SelectedItem is BytecodeGroup group) ToggleGroup(group);
+            else RevealSelected();
+        }
         else return;
         e.Handled = true;
     }

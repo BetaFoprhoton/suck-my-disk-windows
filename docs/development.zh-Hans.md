@@ -24,6 +24,8 @@ dotnet publish .\SuckMyDisk.Windows.csproj -c Release -r win-x64 --self-containe
 
 程序根据名称、路径和元数据识别至少 512 MiB 的大文件、构建产物、项目依赖、开发缓存、模型目录，以及疑似渲染帧序列（至少 12 张按编号命名的图片）。扫描不读取文件内容，也不检查 Git 跟踪状态。
 
+“项目”页按扫描范围内最近的项目标记归并 `__pycache__` 目录。找不到项目标记时，目录会归入“未归属项目”。搜索和类型筛选先匹配单个目录，再分组统计。整组勾选只会选中符合条件的缓存目录，不会清理上级目录。
+
 ### 空间统计
 
 图表按路径统计逻辑大小。计算分配空间时，同一卷上指向同一文件的多个硬链接只算一次。程序只统计主数据流，无法确认分配量的文件会单独计数。共享数据块和扫描范围外的硬链接都会影响实际能释放的空间。
@@ -31,6 +33,12 @@ dotnet publish .\SuckMyDisk.Windows.csproj -c Release -r win-x64 --self-containe
 ### 扫描记录
 
 快照保存在 `%LOCALAPPDATA%\SuckMyDisk.Windows\space-timeline.json`。程序按卷 GUID 和序列号匹配历史，换盘符后仍能查到原来的记录。仅有盘符的旧记录会单独保留。取消扫描后仍可查看部分结果，这次扫描不会写入时间线。
+
+### 移到回收站
+
+只有“项目”和“开发缓存”页能清理。扫描器仅记录本地固定磁盘上的依赖、构建产物和开发缓存目录。扫描根目录、内容未读全的目录、仅凭 NuGet 环境变量识别出的自定义路径和已取消的扫描结果都不能勾选。更改筛选条件后，隐藏项会自动取消勾选。
+
+确认后，程序会逐个复扫目录，核对文件标识和元数据，再调用 Windows 的 `ITransferSource.RecycleItem` 移到回收站。核对和移动之间仍可能有其他程序改动文件。失败时会列出路径和原因，不会改为永久删除。只要有目录移走，整批处理完后就会重新扫描一次，时间线记录保持不变。
 
 ### 扫描限制
 
@@ -40,6 +48,8 @@ dotnet publish .\SuckMyDisk.Windows.csproj -c Release -r win-x64 --self-containe
 
 `Services` 负责扫描、分类和历史记录。`Models` 和 `ViewModels` 为 `Views` 中的 WPF 界面和 `Controls` 中的空间分布图提供数据。复扫时会重新核实缓存中的目录标识。如果固定磁盘报告没有寻道开销，程序最多同时核实四个目录。
 
-程序启动时读取 Windows 显示语言。简体中文使用 `Resources/Localization/Strings.zh-Hans.resx`，其他语言默认使用 `Strings.resx` 中的英文。数字和日期沿用系统区域格式。
+偏好设置保存在 `%LOCALAPPDATA%\SuckMyDisk.Windows\settings.json`。关闭“保存到时间线”会保留已有记录。启动时如果配置文件缺失或无法读取，程序会使用默认设置。
 
-新增语言时，将默认资源复制为 `Strings.<语言标记>.resx`，设置 `LanguageTag`，并在 `SuckMyDisk.Tests/LocalizationTests.cs` 中补充测试。请保留资源键和 `{1:N0}` 等格式占位符。发布多文件版本时，请一并保留各语言的资源 DLL。
+界面语言默认跟随 Windows，也可以在设置中指定。简体中文使用 `Resources/Localization/Strings.zh-Hans.resx`，其他语言默认使用 `Strings.resx` 中的英文。数字和日期沿用系统区域格式。
+
+新增语言时，将默认资源复制为 `Strings.<语言标记>.resx`，设置 `LanguageTag`，在 `AppSettings`、`SettingsStore` 和 `SettingsPanel` 中注册语言，并在 `SuckMyDisk.Tests/LocalizationTests.cs` 中补充测试。请保留资源键和 `{1:N0}` 等格式占位符。发布多文件版本时，请一并保留各语言的资源 DLL。

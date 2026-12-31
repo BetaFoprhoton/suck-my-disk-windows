@@ -9,8 +9,8 @@ internal static partial class Program
     [STAThread]
     private static int Main()
     {
-        Action[] cases = [ScanAndRescan, MapBudget, HardLinks, SparseFile, SmallSparseFile, CompressedFile, UnknownAllocation, Classification, CancellationAndScope,
-            SkipReasons, VolumeIdentification, History, DuplicateHistory, Results, Treemap, TranslationCoverage, RegionalFormatting, WindowIntegration];
+        Action[] cases = [ScanAndRescan, MapBudget, HardLinks, SparseFile, SmallSparseFile, CompressedFile, UnknownAllocation, Classification, ProjectGrouping, CancellationAndScope,
+            SkipReasons, VolumeIdentification, History, DuplicateHistory, Results, Treemap, TranslationCoverage, RegionalFormatting, SettingsPersistence, RecycleChecks, WindowIntegration];
         var failures = 0;
         foreach (var test in cases)
         {
@@ -165,6 +165,7 @@ internal static partial class Program
         var expected = OnDisk(Local("node_modules/large"));
         Check(s.Bytes == DiskScanner.LargeFileThreshold && s.Allocation.UnknownFiles == 0 &&
             (written == 1 || expected > 0) && expected < s.Bytes && s.Allocation.Bytes == expected, $"sparse expected {expected}, got {s.Allocation}");
+        Check(!RecycleService.CanOffer(s, s.Findings.Single(f => f.Kind == FindingKind.LargeFile)), "large file cleanup");
         Check(s.Findings.Single(f => f.Kind == FindingKind.LargeFile).IncludedInFolder &&
             s.Findings.Single(f => f.Kind == FindingKind.ProjectOutput).Bytes == s.Bytes, "overlap");
     }

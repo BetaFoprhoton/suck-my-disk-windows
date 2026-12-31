@@ -19,7 +19,7 @@
     <value>SuckMyDisk — Windows</value>
   </data>
   <data name="ReadOnly" xml:space="preserve">
-    <value>Read-only review</value>
+    <value>Read-only scans</value>
   </data>
   <data name="Navigation" xml:space="preserve">
     <value>Navigation</value>
@@ -292,13 +292,13 @@
     <value>Timeline</value>
   </data>
   <data name="TimelineDescription" xml:space="preserve">
-    <value>Successful drive scans save daily snapshots. Compare logical sizes by category and free space on the drive.</value>
+    <value>Compare daily changes in logical size by category and free space on the drive.</value>
   </data>
   <data name="Projects" xml:space="preserve">
     <value>Projects</value>
   </data>
   <data name="ProjectsDescription" xml:space="preserve">
-    <value>Project dependencies and build output. Folders such as bin and obj need a project marker alongside them. The contents may not be reproducible.</value>
+    <value>Filter by type or search by path. Check that you can rebuild the outputs or reinstall the selected dependencies.</value>
   </data>
   <data name="ProjectsCaption" xml:space="preserve">
     <value>Builds and dependencies</value>
@@ -316,7 +316,7 @@
     <value>Dev cache</value>
   </data>
   <data name="CacheDescription" xml:space="preserve">
-    <value>Common developer tool cache paths. NuGet packages, npm packages and other dependencies may still be in use.</value>
+    <value>Close any tools using these caches. They may need to download packages again.</value>
   </data>
   <data name="CacheCaption" xml:space="preserve">
     <value>NuGet, npm and more</value>
@@ -623,7 +623,7 @@
 Only the last successful scan of each day is kept.</value>
   </data>
   <data name="SingleScanHint" xml:space="preserve">
-    <value>Only one day is available. Scan the drive on another day to compare usage.</value>
+    <value>Only one day is available. You need two days of snapshots to compare usage.</value>
   </data>
   <data name="HistoryHint" xml:space="preserve">
     <value>Logical size by scan date. All pages use the same scale. Select a date for details.</value>
@@ -683,5 +683,176 @@ Only the last successful scan of each day is kept.</value>
   </data>
   <data name="LanguageTag" xml:space="preserve">
     <value>en</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SettingsTip" xml:space="preserve">
+    <value>Settings (Ctrl+,)</value>
+  </data>
+  <data name="SettingsLanguage" xml:space="preserve">
+    <value>Display language</value>
+  </data>
+  <data name="LanguageHelp" xml:space="preserve">
+    <value>Takes effect the next time you open the app.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>Match Windows</value>
+  </data>
+  <data name="LanguageEnglish" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="LanguageChinese" xml:space="preserve">
+    <value>简体中文</value>
+  </data>
+  <data name="DefaultMapView" xml:space="preserve">
+    <value>Default disk map view</value>
+  </data>
+  <data name="MapViewHint" xml:space="preserve">
+    <value>Each scan starts with this view.</value>
+  </data>
+  <data name="AfterScan" xml:space="preserve">
+    <value>After a full drive scan</value>
+  </data>
+  <data name="OpenDiskMap" xml:space="preserve">
+    <value>Open the disk map</value>
+  </data>
+  <data name="OpenDiskMapHint" xml:space="preserve">
+    <value>Turn off to stay on Overview.</value>
+  </data>
+  <data name="SaveHistory" xml:space="preserve">
+    <value>Save daily snapshots</value>
+  </data>
+  <data name="SaveHistoryHint" xml:space="preserve">
+    <value>Turning this off keeps existing snapshots.</value>
+  </data>
+  <data name="HistoryDisabled" xml:space="preserve">
+    <value>Saving is off. Enable daily snapshots in Settings to record future scans.</value>
+  </data>
+  <data name="SavePreferences" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="DismissSettings" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="RestoreDefaults" xml:space="preserve">
+    <value>Restore defaults</value>
+  </data>
+  <data name="SettingsWriteError" xml:space="preserve">
+    <value>Couldn’t save settings. Check your access to the local app data folder and try again.</value>
+  </data>
+  <data name="LanguagePending" xml:space="preserve">
+    <value>Settings saved. Reopen the app to use the new language.</value>
+  </data>
+  <data name="SettingsSaved" xml:space="preserve">
+    <value>Settings saved</value>
+  </data>
+  <data name="Recycle" xml:space="preserve">
+    <value>Move to Recycle Bin</value>
+  </data>
+  <data name="RecycleTitle" xml:space="preserve">
+    <value>Move selected folders to the Recycle Bin?</value>
+  </data>
+  <data name="RecycleRefresh" xml:space="preserve">
+    <value>The app will rescan afterward. Items in the Recycle Bin still take up disk space.</value>
+  </data>
+  <data name="RecycleChanged" xml:space="preserve">
+    <value>The item has changed since the scan. Scan again and review the new results.</value>
+  </data>
+  <data name="RecycleSkipped" xml:space="preserve">
+    <value>Some items in this folder could not be checked. Open it in File Explorer to review them.</value>
+  </data>
+  <data name="RecycleProtected" xml:space="preserve">
+    <value>This folder is outside the cleanup scope.</value>
+  </data>
+  <data name="RecycleFailed" xml:space="preserve">
+    <value>Windows couldn’t confirm the move. Check the original location and the Recycle Bin, then scan again.</value>
+  </data>
+  <data name="RecycleChecking" xml:space="preserve">
+    <value>Checking folders… {0} / {1}</value>
+  </data>
+  <data name="RecycleMoving" xml:space="preserve">
+    <value>Moving to the Recycle Bin… {0} / {1}</value>
+  </data>
+  <data name="RecycleDone" xml:space="preserve">
+    <value>Moved {0} to the Recycle Bin. Results refreshed.</value>
+  </data>
+  <data name="RecyclePartial" xml:space="preserve">
+    <value>Moved to the Recycle Bin. Scan again for updated totals.</value>
+  </data>
+  <data name="RecycleClose" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="RecycleCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="SelectVisible" xml:space="preserve">
+    <value>Select all shown</value>
+  </data>
+  <data name="RecycleSelection" xml:space="preserve">
+    <value>Clean up selected</value>
+  </data>
+  <data name="RecycleSummary" xml:space="preserve">
+    <value>{0} selected · {1}</value>
+  </data>
+  <data name="RecycleProject" xml:space="preserve">
+    <value>Check the paths. Each selected folder will be moved with all its contents, including any files you edited. You may need to reinstall dependencies or rebuild.</value>
+  </data>
+  <data name="RecycleCache" xml:space="preserve">
+    <value>These caches may be shared by several projects. Close any tools using them. Your next build may need an internet connection.</value>
+  </data>
+  <data name="RecycleReport" xml:space="preserve">
+    <value>Cleanup results</value>
+  </data>
+  <data name="RecycleCounts" xml:space="preserve">
+    <value>Moved {0} · Failed {1} · Unprocessed {2}</value>
+  </data>
+  <data name="RecycleStopped" xml:space="preserve">
+    <value>Cleanup stopped. Folders already moved are in the Recycle Bin.</value>
+  </data>
+  <data name="CleanupRoot" xml:space="preserve">
+    <value>The scan folder itself is read-only. Scan its parent folder to check whether this directory can be cleaned up.</value>
+  </data>
+  <data name="CleanupReadOnly" xml:space="preserve">
+    <value>These folders are read-only. Cleanup requires a recognized directory on a fixed drive and a scan that skipped nothing inside it.</value>
+  </data>
+  <data name="ProjectTypeFilter" xml:space="preserve">
+    <value>Project folder type</value>
+  </data>
+  <data name="AllProjectTypes" xml:space="preserve">
+    <value>All types</value>
+  </data>
+  <data name="PythonBytecode" xml:space="preserve">
+    <value>Python bytecode</value>
+  </data>
+  <data name="PythonEnvironment" xml:space="preserve">
+    <value>Python environments</value>
+  </data>
+  <data name="NodeDependencies" xml:space="preserve">
+    <value>Node.js dependencies</value>
+  </data>
+  <data name="WebOutput" xml:space="preserve">
+    <value>Next.js / Nuxt</value>
+  </data>
+  <data name="BuildOutput" xml:space="preserve">
+    <value>Build output</value>
+  </data>
+  <data name="TestCache" xml:space="preserve">
+    <value>pytest cache</value>
+  </data>
+  <data name="CoverageOutput" xml:space="preserve">
+    <value>Test coverage</value>
+  </data>
+  <data name="UnassignedProject" xml:space="preserve">
+    <value>Unassigned</value>
+  </data>
+  <data name="UnassignedBytecode" xml:space="preserve">
+    <value>No project marker found. Expand to review the paths.</value>
+  </data>
+  <data name="BytecodeDescription" xml:space="preserve">
+    <value>Filter by type or search by path. Expand a Python bytecode group to see each __pycache__ folder.</value>
+  </data>
+  <data name="RecycleBytecode" xml:space="preserve">
+    <value>Only the listed __pycache__ folders and their contents will move to the Recycle Bin. Python can recreate bytecode when it runs.</value>
   </data>
 </root>

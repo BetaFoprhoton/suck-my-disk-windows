@@ -21,6 +21,37 @@
         </DrawingImage>
     </Window.Icon>
     <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="VisibleWhenTrue"/>
+        <Style x:Key="CleanupCheck" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <DockPanel Background="Transparent" VerticalAlignment="Center">
+                            <Border x:Name="Box" Width="18" Height="18" CornerRadius="5" BorderThickness="1"
+                                    BorderBrush="#8E9DB2" Background="White" Margin="3,6,10,6">
+                                <Path x:Name="Tick" Data="M3,8 L7,12 L14,4" Stroke="White" StrokeThickness="2"
+                                      StrokeLineJoin="Round" Visibility="Hidden"/>
+                            </Border>
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Blue}"/></Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Box" Property="Background" Value="{StaticResource Blue}"/>
+                                <Setter TargetName="Box" Property="BorderBrush" Value="#8AB9FF"/>
+                                <Setter TargetName="Tick" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="{x:Null}">
+                                <Setter TargetName="Tick" Property="Data" Value="M3,8 H13"/>
+                                <Setter TargetName="Tick" Property="Stroke" Value="{StaticResource Blue}"/>
+                                <Setter TargetName="Tick" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <DataTemplate x:Key="SidebarEntry">
             <Grid Height="36" Margin="12,0">
                 <Grid.ColumnDefinitions>
@@ -67,7 +98,7 @@
     </Window.Resources>
     <Grid>
         <Grid.ColumnDefinitions><ColumnDefinition Width="222"/><ColumnDefinition/></Grid.ColumnDefinitions>
-        <Border Background="#F9F9FB" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+        <Border x:Name="Sidebar" Background="#F9F9FB" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
             <DockPanel Margin="12,0">
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="10,20,0,18">
                     <Image Source="{Binding Icon,RelativeSource={RelativeSource AncestorType=Window}}" Width="27" Height="27"/>
@@ -77,6 +108,16 @@
                     <Path Style="{StaticResource Icon}" Stroke="{StaticResource Secondary}" Data="M3,4 L12,1 L21,4 V11 Q21,17 12,22 Q3,17 3,11 Z M8,11 L11,14 L16,8"/>
                     <TextBlock Text="{x:Static local:Strings.ReadOnly}" Margin="8,0,0,0" Style="{StaticResource Caption}"/>
                 </StackPanel>
+                <Button x:Name="SettingsButton" DockPanel.Dock="Bottom" Click="Settings_Click" Height="40"
+                        HorizontalContentAlignment="Stretch" AutomationProperties.Name="{x:Static local:Strings.Settings}"
+                        AutomationProperties.AcceleratorKey="Ctrl+," ToolTip="{x:Static local:Strings.SettingsTip}">
+                    <DockPanel>
+                        <Path Style="{StaticResource Icon}" Data="{StaticResource SettingsIcon}" Stroke="{StaticResource Secondary}" Margin="0,0,12,0"/>
+                        <Path Style="{StaticResource Icon}" DockPanel.Dock="Right" Data="M1,1 L5,5 L1,9"
+                              Stroke="{StaticResource Secondary}" Width="6" Height="10"/>
+                        <TextBlock Text="{x:Static local:Strings.Settings}" VerticalAlignment="Center"/>
+                    </DockPanel>
+                </Button>
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel>
                         <ListBox x:Name="Navigation" ItemsSource="{Binding Pages}" AutomationProperties.Name="{x:Static local:Strings.Navigation}" Cursor="Hand" ItemTemplate="{StaticResource SidebarEntry}"
@@ -114,15 +155,40 @@
                 </ScrollViewer>
             </DockPanel>
         </Border>
-        <Grid Grid.Column="1">
+        <Grid x:Name="Workspace" Grid.Column="1">
             <Grid.RowDefinitions><RowDefinition Height="62"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
             <DockPanel Margin="24,0,22,0">
                 <StackPanel x:Name="VolumeTools" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                    <ComboBox x:Name="VolumePicker" DisplayMemberPath="Root" Width="76" Height="32" VerticalContentAlignment="Center"
-                              AutomationProperties.Name="{x:Static local:Strings.ChooseDrive}" ToolTip="{x:Static local:Strings.ChooseDriveTip}" SelectionChanged="VolumePicker_SelectionChanged"/>
+                    <ComboBox x:Name="VolumePicker" Width="104" Margin="8,0,0,0" TextSearch.TextPath="Root"
+                              AutomationProperties.Name="{x:Static local:Strings.ChooseDrive}" ToolTip="{x:Static local:Strings.ChooseDriveTip}"
+                              SelectionChanged="VolumePicker_SelectionChanged">
+                        <ComboBox.ItemContainerStyle>
+                            <Style TargetType="ComboBoxItem" BasedOn="{StaticResource MenuOption}">
+                                <Setter Property="AutomationProperties.Name" Value="{Binding Details}"/>
+                            </Style>
+                        </ComboBox.ItemContainerStyle>
+                        <ComboBox.Resources>
+                            <DataTemplate DataType="{x:Type local:DriveOption}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Style="{StaticResource Icon}" Data="{StaticResource DriveIcon}" Margin="0,0,8,0"/>
+                                    <TextBlock Text="{Binding Root}" FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ComboBox.Resources>
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel MinWidth="153">
+                                    <Path Style="{StaticResource Icon}" Data="{StaticResource DriveIcon}" Margin="0,0,10,0"/>
+                                    <TextBlock Text="{Binding Root}" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding FreeLabel}" Style="{StaticResource Caption}"
+                                               Margin="16,0,0,0" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
                     <Button x:Name="VolumeStart" Content="{x:Static local:Strings.ScanDrive}" Click="ScanSelectedVolume_Click" Style="{StaticResource Primary}" Margin="8,0,0,0"/>
                 </StackPanel>
-                <Grid x:Name="SearchPanel" DockPanel.Dock="Right" Width="236" Height="34" Margin="9,0,0,0" Visibility="Collapsed">
+                <Grid x:Name="SearchPanel" DockPanel.Dock="Right" Width="204" Height="34" Margin="9,0,0,0" Visibility="Collapsed">
                     <TextBox x:Name="SearchBox" AutomationProperties.Name="{x:Static local:Strings.SearchByNameOrPath}" Background="{StaticResource Paper}" BorderBrush="Transparent" TextChanged="SearchBox_TextChanged"/>
                     <Path Style="{StaticResource Icon}" Stroke="{StaticResource Secondary}" HorizontalAlignment="Left" Margin="11,0" IsHitTestVisible="False"
                           Data="M16,16 L22,22 M18,10.5 A7.5,7.5 0 1 1 3,10.5 A7.5,7.5 0 1 1 18,10.5"/>
@@ -133,7 +199,7 @@
                     <Path Style="{StaticResource Icon}" Stroke="#424853" Data="M19,5 A9,9 0 1 0 21,14 M19,0 V6 H13"/>
                 </Button>
                 <Button x:Name="HomeButton" DockPanel.Dock="Right" Click="Home_Click" Foreground="{StaticResource Blue}" Content="{x:Static local:Strings.BackToOverview}" Visibility="Collapsed"/>
-                <TextBlock x:Name="PageTitle" Text="{x:Static local:Strings.Overview}" FontWeight="SemiBold" FontSize="17" VerticalAlignment="Center"/>
+                <TextBlock x:Name="PageTitle" TextTrimming="CharacterEllipsis" Text="{x:Static local:Strings.Overview}" FontWeight="SemiBold" FontSize="17" VerticalAlignment="Center"/>
             </DockPanel>
             <ScrollViewer x:Name="Overview" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel MaxWidth="1020" Margin="36,10,36,10">
@@ -221,24 +287,75 @@
                 <StackPanel Margin="7,0,7,14">
                     <DockPanel>
                         <Button x:Name="SortButton" DockPanel.Dock="Right" VerticalAlignment="Center" Click="Sort_Click" Content="{x:Static local:Strings.SortDescending}" Background="{StaticResource Paper}"/>
+                        <ComboBox x:Name="ProjectTypePicker" DockPanel.Dock="Right" Width="228" Margin="0,0,10,0"
+                                  VerticalAlignment="Center" Visibility="Collapsed" SelectionChanged="ProjectTypePicker_SelectionChanged"
+                                  AutomationProperties.Name="{x:Static local:Strings.ProjectTypeFilter}"/>
                         <TextBlock x:Name="ListHeadline" FontSize="36" FontWeight="SemiBold"/>
                     </DockPanel>
                     <TextBlock x:Name="CategoryDescription" Foreground="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,5,0,0"/>
                     <TextBlock x:Name="ResultCountText" Margin="0,7,0,0" Style="{StaticResource Caption}"/>
+                    <DockPanel x:Name="CleanupBar" Margin="0,12,0,0" Visibility="Collapsed">
+                        <Button x:Name="RecycleButton" DockPanel.Dock="Right" Content="{x:Static local:Strings.RecycleSelection}"
+                                Background="#FFF0EE" Foreground="#B13125" FontWeight="SemiBold" IsEnabled="False"
+                                Padding="15,8" Margin="10,0,0,0" Click="RecycleButton_Click"/>
+                        <CheckBox x:Name="SelectVisible" Style="{StaticResource CleanupCheck}" Content="{x:Static local:Strings.SelectVisible}"
+                                  Click="SelectVisible_Click" Margin="0,0,18,0"/>
+                        <TextBlock x:Name="CleanupSummary" Style="{StaticResource Caption}" VerticalAlignment="Center"
+                                   AutomationProperties.LiveSetting="Polite"/>
+                    </DockPanel>
                 </StackPanel>
                 <ListBox x:Name="FindingsList" Grid.Row="1" IsSynchronizedWithCurrentItem="False" AutomationProperties.Name="{x:Static local:Strings.FindingsList}" VirtualizingPanel.IsVirtualizing="True"
                          VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True" VirtualizingPanel.ScrollUnit="Pixel"
                          SelectionChanged="FindingsList_SelectionChanged" MouseDoubleClick="FindingsList_MouseDoubleClick">
                     <ListBox.ItemContainerStyle>
                         <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
-                            <Setter Property="AutomationProperties.Name" Value="{Binding Name}"/>
+                            <Setter Property="AutomationProperties.Name" Value="{Binding Label}"/>
                             <Setter Property="Padding" Value="0"/>
                         </Style>
                     </ListBox.ItemContainerStyle>
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <Border BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="9,10" ToolTip="{Binding Path}">
+                    <ListBox.Resources>
+                        <DataTemplate DataType="{x:Type local:BytecodeGroup}">
+                            <Border BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="9,3">
                                 <DockPanel>
+                                    <CheckBox Style="{StaticResource CleanupCheck}" AutomationProperties.Name="{Binding PathLabel}"
+                                              Visibility="{Binding CanRecycle,Converter={StaticResource VisibleWhenTrue}}"
+                                              IsChecked="{Binding IsChecked,Mode=TwoWay}" Click="CleanupCheck_Click"/>
+                                    <Button Click="ToggleGroup_Click" HorizontalContentAlignment="Stretch" Padding="0,7"
+                                            Foreground="{Binding Foreground,RelativeSource={RelativeSource AncestorType=ListBoxItem}}"
+                                            ToolTip="{Binding PathLabel}" AutomationProperties.Name="{Binding Label}">
+                                        <DockPanel>
+                                            <Path Stroke="{Binding Foreground,RelativeSource={RelativeSource AncestorType=Button}}"
+                                                  Margin="3,0,15,0" Width="10" Height="10" Stretch="Uniform" VerticalAlignment="Center">
+                                                <Path.Style>
+                                                    <Style TargetType="Path" BasedOn="{StaticResource Icon}">
+                                                        <Setter Property="Data" Value="M3,1 L8,6 L3,11"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Expanded}" Value="True">
+                                                                <Setter Property="Data" Value="M1,3 L6,8 L11,3"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Path.Style>
+                                            </Path>
+                                            <StackPanel DockPanel.Dock="Right" Margin="16,0,0,0">
+                                                <TextBlock Text="{Binding SizeLabel}" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                                                <TextBlock Text="{Binding Details}" HorizontalAlignment="Right" FontSize="12" Margin="0,4,0,0" Opacity="0.78"/>
+                                            </StackPanel>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Label}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding PathLabel}" Opacity="0.78" FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,4,0,0"/>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Button>
+                                </DockPanel>
+                            </Border>
+                        </DataTemplate>
+                        <DataTemplate DataType="{x:Type local:Row}">
+                            <Border x:Name="FindingBorder" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="9,10" ToolTip="{Binding Path}">
+                                <DockPanel>
+                                    <CheckBox Style="{StaticResource CleanupCheck}" AutomationProperties.Name="{Binding Path}"
+                                              Visibility="{Binding CanRecycle,Converter={StaticResource VisibleWhenTrue}}"
+                                              IsChecked="{Binding IsChecked,Mode=TwoWay}" Click="CleanupCheck_Click"/>
                                     <StackPanel DockPanel.Dock="Right" Margin="16,0,0,0">
                                         <TextBlock Text="{Binding SizeLabel}" FontWeight="SemiBold" HorizontalAlignment="Right"/>
                                         <TextBlock Text="{Binding ModifiedLabel}" Opacity="0.78" FontSize="12" Margin="0,4,0,0"/>
@@ -255,15 +372,20 @@
                                     </Path>
                                     <StackPanel>
                                         <DockPanel LastChildFill="False">
-                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-                                            <TextBlock Text="{Binding KindLabel}" Opacity="0.78" FontSize="12" Margin="12,2,0,0"/>
+                                            <TextBlock Text="{Binding Label}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding ContextLabel}" TextTrimming="CharacterEllipsis" Opacity="0.78" FontSize="12" Margin="12,2,0,0"/>
                                         </DockPanel>
                                         <TextBlock Text="{Binding Path}" Opacity="0.78" FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,4,0,0"/>
                                     </StackPanel>
                                 </DockPanel>
                             </Border>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding IsGroupMember}" Value="True">
+                                    <Setter TargetName="FindingBorder" Property="Margin" Value="28,0,0,0"/>
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
                         </DataTemplate>
-                    </ListBox.ItemTemplate>
+                    </ListBox.Resources>
                 </ListBox>
                 <StackPanel x:Name="EmptyPanel" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <Path Data="{StaticResource FolderIcon}" Width="38" Height="38" StrokeThickness="2" Style="{StaticResource Icon}"/>
@@ -286,6 +408,49 @@
                     <TextBlock x:Name="StatusStats" DockPanel.Dock="Right" Style="{StaticResource Caption}" Margin="15,0,0,0"/>
                     <TextBlock x:Name="StatusText" Style="{StaticResource Caption}" Text="{x:Static local:Strings.WaitingForFolder}" AutomationProperties.LiveSetting="Polite"/>
                 </DockPanel>
+            </Border>
+        </Grid>
+        <local:SettingsPanel x:Name="Preferences" Grid.ColumnSpan="2" Visibility="Collapsed"/>
+        <Grid x:Name="RecyclePanel" Grid.ColumnSpan="2" Background="#480F203D" Visibility="Collapsed"
+              KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.ControlTabNavigation="Cycle">
+            <Border Width="520" Padding="26,24" CornerRadius="22" Background="White" VerticalAlignment="Center" Margin="16">
+                <Border.Effect>
+                    <DropShadowEffect Color="#172D52" ShadowDepth="8" Direction="270" BlurRadius="36" Opacity="0.18"/>
+                </Border.Effect>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <DockPanel>
+                        <Border Width="36" Height="36" Background="#FFF0EE" CornerRadius="12" Margin="0,0,12,0">
+                            <Path Style="{StaticResource Icon}" Data="{StaticResource TrashIcon}" Stroke="#B13125" Width="19" Height="19"/>
+                        </Border>
+                        <TextBlock x:Name="RecycleTitle" FontWeight="SemiBold" FontSize="19"
+                                   VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    </DockPanel>
+                    <ScrollViewer x:Name="RecycleScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  Margin="0,18,0,0" Focusable="False">
+                        <StackPanel>
+                            <Border Background="{StaticResource Paper}" CornerRadius="12" Padding="14,12">
+                                <StackPanel>
+                                    <TextBlock x:Name="RecycleDetails" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="RecyclePath" Margin="0,6,0,0" TextWrapping="Wrap" Foreground="{StaticResource Secondary}"/>
+                                </StackPanel>
+                            </Border>
+                            <TextBlock x:Name="RecycleWarning" Margin="0,14,0,0" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="RecycleRefresh" Text="{x:Static local:Strings.RecycleRefresh}" Margin="0,8,0,0" Style="{StaticResource Caption}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <StackPanel Grid.Row="2">
+                        <TextBlock x:Name="RecycleMessage" TextWrapping="Wrap" Margin="0,12,0,0" Foreground="#B13125"
+                                   AutomationProperties.LiveSetting="Assertive" Visibility="Collapsed"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                            <Button x:Name="RecycleCancel" Click="RecycleCancel_Click" Background="{StaticResource Paper}" MinWidth="82"/>
+                            <Button x:Name="RecycleConfirm" Content="{x:Static local:Strings.Recycle}" Click="RecycleConfirm_Click"
+                                    Background="#B13125" Foreground="White" FontWeight="SemiBold" Padding="17,9" Margin="10,0,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
             </Border>
         </Grid>
     </Grid>

@@ -28,17 +28,18 @@ Prefer a portable build? [Download the upstream Windows x64 ZIP](https://github.
 
 ## Your first scan
 
-The interface follows your Windows display language (English or Simplified Chinese).
+Open **Settings** (<kbd>Ctrl</kbd> + <kbd>,</kbd>) to choose English or Simplified Chinese, set the default map view, or change what happens after a drive scan. Language changes apply on restart.
 
 Choose a folder and click **Start scan**, or select a drive and click **Scan drive**. Press <kbd>Esc</kbd> to stop or <kbd>F5</kbd> to scan again.
 
 | View | What to look for |
 | --- | --- |
+| **Projects** | Filter by type. Expand a Python bytecode group to review individual `__pycache__` folders. |
 | **Disk map** | Larger tiles mean larger files or folders. Double-click a folder to explore it. |
 | **All results** | Search by name or path. Double-click a result to locate it in File Explorer. |
-| **Timeline** | Compare daily changes in disk usage. Only the last successful full scan of each drive is saved each day. |
+| **Timeline** | Compare daily changes in disk usage. By default, only the last successful full scan of each drive is saved each day. |
 
-**Scanning is read-only.** The app never moves or deletes files. A result may still be in use, and its size may differ from the space you’d free.
+In **Projects** or **Dev cache**, search by name or path, check the folders you want to remove, then click **Clean up selected**. Review the paths before confirming. Files in the Recycle Bin still use disk space.
 
 ---
 

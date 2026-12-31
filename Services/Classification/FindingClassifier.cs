@@ -7,6 +7,11 @@ namespace SuckMyDisk.Windows;
 internal sealed class Aggregate(FindingKind kind, string note)
 {
     public FindingKind Kind => kind;
+    public string? ProjectRoot { get; init; }
+    public ItemStamp Stamp { get; set; }
+    public bool TrackContents { get; init; } = kind is FindingKind.ProjectOutput or FindingKind.DeveloperCache;
+    public bool Incomplete { get; set; }
+    public FolderSummary Contents;
     public long Bytes { get; private set; }
     public long Count { get; private set; }
     public DateTime Latest { get; private set; }
@@ -16,7 +21,8 @@ internal sealed class Aggregate(FindingKind kind, string note)
         Count = AddSaturating(Count, 1);
         if (modified > Latest) Latest = modified;
     }
-    public DiskFinding Finding(string name, string path) => new(name, path, kind, Bytes, Latest, Count, true, note);
+    public DiskFinding Finding(string name, string path) => new(name, path, kind, Bytes, Latest, Count, true, note)
+        { ProjectRoot = ProjectRoot, Stamp = Incomplete ? default : Stamp with { Contents = Contents } };
 }
 
 internal sealed class FindingClassifier
@@ -32,20 +38,23 @@ internal sealed class FindingClassifier
     private static readonly HashSet<string> ProjectMarkerDependentFolders = new(StringComparer.OrdinalIgnoreCase)
         { "target", "obj", "bin", "dist", "build", "coverage" };
 
-    public Aggregate? Classify(DirectoryInfo directory, bool parentHasProjectMarker, bool explicitlySelected = false)
+    public Aggregate? Classify(DirectoryInfo directory, bool parentHasProjectMarker, bool explicitlySelected = false,
+        string? projectRoot = null)
     {
         var name = directory.Name.ToLowerInvariant();
         var parent = directory.Parent?.Name.ToLowerInvariant();
         if ((name == "models" && parent is ".ollama" or ".lmstudio") ||
             (name == "hub" && parent == "huggingface"))
             return Register(FindingKind.ModelData, Strings.ModelReason);
-        if (directory.FullName.Equals(_nugetPackages, StringComparison.OrdinalIgnoreCase) ||
-            directory.FullName.Equals(_nugetHttpCache, StringComparison.OrdinalIgnoreCase))
-            return Register(FindingKind.DeveloperCache, Strings.NuGetReason);
         if ((parent, name) is (".gradle", "caches") or (".nuget", "packages") or (".cargo", "registry") or
             ("nuget", "v3-cache") or
             ("npm-cache", "_cacache") or ("pip", "cache") || name is "npm-cache" or ".pnpm-store")
             return Register(FindingKind.DeveloperCache, Strings.CacheReason);
+        // An environment variable can point at an arbitrary folder. It is useful
+        // for reporting usage, but is not enough to authorize a whole-folder move.
+        if (directory.FullName.Equals(_nugetPackages, StringComparison.OrdinalIgnoreCase) ||
+            directory.FullName.Equals(_nugetHttpCache, StringComparison.OrdinalIgnoreCase))
+            return _folders[directory.FullName] = new(FindingKind.DeveloperCache, Strings.NuGetReason) { TrackContents = false };
         if (explicitlySelected && ProjectMarkerDependentFolders.Contains(name))
             return Register(FindingKind.ProjectOutput, Strings.SelectedProjectReason);
         if (name is "node_modules" or "__pycache__" or ".venv" or ".next" or ".nuxt" or ".pytest_cache" ||
@@ -53,7 +62,8 @@ internal sealed class FindingClassifier
             return Register(FindingKind.ProjectOutput, Strings.ProjectReason);
         return null;
 
-        Aggregate Register(FindingKind kind, string note) => _folders[directory.FullName] = new(kind, note);
+        Aggregate Register(FindingKind kind, string note) =>
+            _folders[directory.FullName] = new(kind, note) { ProjectRoot = kind == FindingKind.ProjectOutput ? projectRoot : null };
     }
 
     // Compare against directories already inside the scan. Do not open configured paths.
@@ -77,10 +87,15 @@ internal sealed partial class DirectoryFindings(string directory, Aggregate? own
 {
     private Dictionary<(string Prefix, string Extension, int Digits), Aggregate>? _frames;
     public bool HasProjectMarker { get; private set; }
+    public bool HasPythonMarker { get; private set; }
 
     public void Add(string name, long length, DateTime modified)
     {
         if (owner is null && !HasProjectMarker) HasProjectMarker = FindingClassifier.IsProjectMarkerName(name);
+        // Extra markers help associate Python caches only. They must not make
+        // unrelated bin/build folders eligible for cleanup.
+        if (owner is null && name is "setup.py" or "setup.cfg" or "requirements.txt" or "Pipfile" or "uv.lock")
+            HasPythonMarker = true;
         owner?.Add(length, modified);
         if (length >= LargeFileThreshold)
         {
