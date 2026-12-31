@@ -268,7 +268,7 @@
     <value>你选中的文件夹通常用来存放构建产物或项目依赖。请先核对所属项目，里面的文件未必都能重新生成。</value>
   </data>
   <data name="ProjectReason" xml:space="preserve">
-    <value>这类文件夹通常用来存放构建产物或项目依赖。程序没有检查 Git 是否跟踪这些文件，也无法确认它们能否重新生成。</value>
+    <value>程序根据目录名识别开发目录，未检查 Git 跟踪状态。清理前请核对目录内容。</value>
   </data>
   <data name="LargeFileReason" xml:space="preserve">
     <value>这个文件的逻辑大小至少为 512 MiB。仅凭大小无法判断能否安全删除。即使大小和修改时间都相同，也不能断定是同一个文件。</value>
@@ -297,12 +297,6 @@
   <data name="Projects" xml:space="preserve">
     <value>项目</value>
   </data>
-  <data name="ProjectsDescription" xml:space="preserve">
-    <value>按类型筛选或搜索路径。清理前，请确认能重新构建或安装依赖。</value>
-  </data>
-  <data name="ProjectsCaption" xml:space="preserve">
-    <value>依赖与构建产物</value>
-  </data>
   <data name="Frames" xml:space="preserve">
     <value>帧序列</value>
   </data>
@@ -316,13 +310,13 @@
     <value>开发缓存</value>
   </data>
   <data name="CacheDescription" xml:space="preserve">
-    <value>先关闭正在使用缓存的开发工具。清理后，下次构建可能需要重新下载依赖。</value>
+    <value>清理前，请先关闭相关工具。多个项目可能共用同一份包缓存。</value>
   </data>
   <data name="CacheCaption" xml:space="preserve">
-    <value>NuGet、npm 等缓存</value>
+    <value>Python、npm、NuGet 等</value>
   </data>
   <data name="Models" xml:space="preserve">
-    <value>模型</value>
+    <value>AI 模型</value>
   </data>
   <data name="ModelsDescription" xml:space="preserve">
     <value>这些是 Ollama、LM Studio 和 Hugging Face 常用的模型文件夹，里面可能存有模型权重。</value>
@@ -817,7 +811,7 @@
     <value>这些目录只能查看。只有本地固定磁盘上识别出的标准目录，且内部没有跳过项，才能清理。</value>
   </data>
   <data name="ProjectTypeFilter" xml:space="preserve">
-    <value>项目目录类型</value>
+    <value>目录类型</value>
   </data>
   <data name="AllProjectTypes" xml:space="preserve">
     <value>全部类型</value>
@@ -849,10 +843,61 @@
   <data name="UnassignedBytecode" xml:space="preserve">
     <value>没找到项目标记，展开查看各个缓存目录。</value>
   </data>
-  <data name="BytecodeDescription" xml:space="preserve">
-    <value>按类型筛选或搜索路径。展开 Python 字节码分组，可查看每个 __pycache__ 目录。</value>
-  </data>
   <data name="RecycleBytecode" xml:space="preserve">
     <value>只会移走上面列出的 __pycache__ 文件夹及其内容，保留所属项目。下次运行时，Python 可以重新生成字节码。</value>
+  </data>
+  <data name="SpaceAnalysis" xml:space="preserve">
+    <value>空间分析</value>
+  </data>
+  <data name="Development" xml:space="preserve">
+    <value>开发环境</value>
+  </data>
+  <data name="LocalData" xml:space="preserve">
+    <value>本地数据</value>
+  </data>
+  <data name="Dependencies" xml:space="preserve">
+    <value>项目依赖</value>
+  </data>
+  <data name="DependenciesDescription" xml:space="preserve">
+    <value>这里列出了项目的 node_modules 目录。清理前，请确认能重新安装依赖。</value>
+  </data>
+  <data name="BuildsDescription" xml:space="preserve">
+    <value>清理前，检查目录里有没有手动改过的文件、需要保留的发布包或测试报告。</value>
+  </data>
+  <data name="BuildsCaption" xml:space="preserve">
+    <value>构建目录和覆盖率报告</value>
+  </data>
+  <data name="Environments" xml:space="preserve">
+    <value>虚拟环境</value>
+  </data>
+  <data name="EnvironmentsDescription" xml:space="preserve">
+    <value>每个 .venv 都是一套 Python 环境。清理前，请确认能重建环境并装回依赖。</value>
+  </data>
+  <data name="RecycleEnvironment" xml:space="preserve">
+    <value>整个虚拟环境都会移到回收站，包括已安装的包和手动修改的文件。请先关闭正在使用它的程序。</value>
+  </data>
+  <data name="GroupByProject" xml:space="preserve">
+    <value>按项目分组</value>
+  </data>
+  <data name="ToolCache" xml:space="preserve">
+    <value>包管理器缓存</value>
+  </data>
+  <data name="DependencyHint" xml:space="preserve">
+    <value>需重装依赖</value>
+  </data>
+  <data name="BuildHint" xml:space="preserve">
+    <value>核对产物</value>
+  </data>
+  <data name="EnvironmentHint" xml:space="preserve">
+    <value>需重建环境</value>
+  </data>
+  <data name="CacheHint" xml:space="preserve">
+    <value>可能需重新下载</value>
+  </data>
+  <data name="BytecodeHint" xml:space="preserve">
+    <value>可重新生成</value>
+  </data>
+  <data name="BytecodeDescription" xml:space="preserve">
+    <value>Python 下次运行时会重新生成字节码。请检查 __pycache__ 目录里有没有其他要保留的文件。</value>
   </data>
 </root>

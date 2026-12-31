@@ -49,6 +49,7 @@ public partial class MainWindow : Window
         Preferences.CloseRequested += CloseSettings;
         _searchDelay.Tick += (_, _) => ApplySearch();
         DiskTiles.Activated += async entry => await OpenMapEntry(entry);
+        Navigation.Items.GroupDescriptions.Add(new PropertyGroupDescription(nameof(Page.Section)));
         SetPages(_model);
         Loaded += async (_, _) =>
         {
@@ -119,7 +120,7 @@ public partial class MainWindow : Window
                 ? path : Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)
         };
         if (dialog.ShowDialog(this) != true) return;
-        Navigation.SelectedIndex = 0;
+        Navigation.SelectedValue = PageId.Overview;
         ScanPathBox.Text = dialog.FolderName;
         ScanPathBox.CaretIndex = ScanPathBox.Text.Length;
         ScanPathBox.Focus();
@@ -181,7 +182,7 @@ public partial class MainWindow : Window
     {
         _model = model;
         DataContext = model;
-        Navigation.SelectedIndex = 0;
+        Navigation.SelectedValue = PageId.Overview;
         ShowSegments(model.Segments);
     }
 
@@ -198,8 +199,8 @@ public partial class MainWindow : Window
 
     private void VolumePicker_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (Navigation.SelectedIndex == 3) _ = ShowTimelineAsync();
-        if (Navigation.SelectedIndex == 2) UpdateMapSummary();
+        if (Navigation.SelectedValue is PageId.Timeline) _ = ShowTimelineAsync();
+        if (Navigation.SelectedValue is PageId.DiskMap) UpdateMapSummary();
         if (_result is null && _scan is null && VolumePicker.SelectedItem is DriveOption drive) ShowDriveFor(drive);
     }
 
@@ -233,7 +234,7 @@ public partial class MainWindow : Window
         _searchDelay.Stop();
         CleanupBar.Visibility = Visibility.Collapsed;
         _results = null;
-        ProjectTypePicker.Visibility = Visibility.Collapsed;
+        GroupByProject.Visibility = ProjectTypePicker.Visibility = Visibility.Collapsed;
         ProjectTypePicker.ItemsSource = null;
         FindingsList.ItemsSource = null;
         ScanPathBox.Text = path;
@@ -276,7 +277,7 @@ public partial class MainWindow : Window
             var state = result.WasCancelled ? Strings.CancelledPartial : Strings.ScanComplete;
             SetStatus(string.Format(Strings.ScanDuration, state, result.Elapsed.TotalSeconds), true);
             if (afterRecycle) return;
-            if (wholeVolume && _settings.OpenMap) Navigation.SelectedIndex = 2;
+            if (wholeVolume && _settings.OpenMap) Navigation.SelectedValue = PageId.DiskMap;
             if (_settings.ShouldRecord(wholeVolume, result.WasCancelled || cancellation.IsCancellationRequested))
                 await RecordTimelineAsync(result);
         }
@@ -519,7 +520,7 @@ public partial class MainWindow : Window
         try
         {
             var history = await Task.Run(() => SpaceTimeline.ReadHistory(root));
-            if (request != _timelineRequest || Navigation.SelectedIndex != 3) return;
+            if (request != _timelineRequest || Navigation.SelectedValue is not PageId.Timeline) return;
             if (history.Days.Count == 0 && !_settings.SaveHistory)
             {
                 Timeline.ShowState(Strings.NoHistory, Strings.HistoryDisabled);
@@ -531,7 +532,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex) when (DiskScanner.IsFileSystemError(ex) || ex is WaitHandleCannotBeOpenedException)
         {
-            if (request != _timelineRequest || Navigation.SelectedIndex != 3) return;
+            if (request != _timelineRequest || Navigation.SelectedValue is not PageId.Timeline) return;
             Timeline.ShowState(Strings.HistoryReadFailed, ex.Message);
         }
     }
@@ -574,33 +575,49 @@ public partial class MainWindow : Window
 
     private void Home_Click(object sender, RoutedEventArgs e)
     {
-        Navigation.SelectedIndex = 0;
+        Navigation.SelectedValue = PageId.Overview;
         ScanPathBox.Focus();
         ScanPathBox.SelectAll();
     }
-    private void Review_Click(object sender, RoutedEventArgs e) => Navigation.SelectedIndex = 1;
+    private void Review_Click(object sender, RoutedEventArgs e) => Navigation.SelectedValue = PageId.AllResults;
     private void Category_Click(object sender, RoutedEventArgs e)
     {
         if (sender is Button { DataContext: Page page })
-            Navigation.SelectedIndex = page.Kind is null ? 1 : Array.FindIndex(_model.Pages, p => p.Kind == page.Kind);
+            Navigation.SelectedValue = page.Id;
+    }
+
+    private void Workspace_SizeChanged(object sender, SizeChangedEventArgs e) => UpdateHeader();
+
+    private void UpdateHeader()
+    {
+        var compact = Workspace.ActualWidth < 750;
+        HomeButton.Visibility = compact ? Visibility.Collapsed : SearchPanel.Visibility;
+        SearchPanel.Width = compact ? 170 : 204;
+    }
+
+    private void CardGrid_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (sender is System.Windows.Controls.Primitives.UniformGrid grid)
+            grid.Columns = e.NewSize.Width >= 800 && Cards.Items.Count > 6 ? 4 : e.NewSize.Width >= 570 ? 3 : 2;
     }
 
     private void Navigation_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (Navigation.SelectedItem is not Page page) return;
         PageTitle.Text = page.Title;
-        var home = Navigation.SelectedIndex == 0;
-        var isDisk = page.Special == "disk";
-        var isTimeline = page.Special == "timeline";
+        var home = page.Id == PageId.Overview;
+        var isDisk = page.Id == PageId.DiskMap;
+        var isTimeline = page.Id == PageId.Timeline;
         Overview.Visibility = home ? Visibility.Visible : Visibility.Collapsed;
         DiskView.Visibility = isDisk ? Visibility.Visible : Visibility.Collapsed;
         TimelineView.Visibility = isTimeline ? Visibility.Visible : Visibility.Collapsed;
         Results.Visibility = !home && !isDisk && !isTimeline ? Visibility.Visible : Visibility.Collapsed;
-        SearchPanel.Visibility = HomeButton.Visibility = !home && !isDisk && !isTimeline ? Visibility.Visible : Visibility.Collapsed;
+        SearchPanel.Visibility = Results.Visibility;
+        UpdateHeader();
         _searchDelay.Stop();
         CleanupBar.Visibility = Visibility.Collapsed;
         _results = null;
-        ProjectTypePicker.Visibility = Visibility.Collapsed;
+        GroupByProject.Visibility = ProjectTypePicker.Visibility = Visibility.Collapsed;
         ProjectTypePicker.ItemsSource = null;
         FindingsList.ItemsSource = null;
         SearchBox.Clear();
@@ -621,26 +638,37 @@ public partial class MainWindow : Window
         }
         CategoryDescription.Text = page.Description;
         ListHeadline.Text = _result is null ? page.Title : page.Size;
-        var rows = _model.Rows(page.Kind);
-        if (page.Kind is FindingKind.ProjectOutput or FindingKind.DeveloperCache && _result is { } scan)
+        var rows = _model.Rows(page.Id);
+        if (page.IsDevelopment && _result is { } scan)
         {
             rows = rows.Select(row => new Row(row.Item, page, RecycleService.CanOffer(scan, row.Item))).ToArray();
-            if (page.Kind == FindingKind.ProjectOutput && rows.Any(row => row.ProjectType == ProjectType.PythonBytecode))
-                CategoryDescription.Text = Strings.BytecodeDescription;
             if (rows.Length > 0 && !rows.Any(row => row.CanRecycle))
                 CategoryDescription.Text = scan.WasCancelled ? Strings.PartialResultsOnly :
                     rows.Length == 1 && rows[0].Path.Equals(scan.RootPath, StringComparison.OrdinalIgnoreCase)
                         ? Strings.CleanupRoot : Strings.CleanupReadOnly;
         }
-        if (page.Kind == FindingKind.ProjectOutput && rows.Length > 0)
+        if (page.IsDevelopment && rows.Length > 0)
         {
-            ProjectTypePicker.ItemsSource = ProjectTypes.Filters(rows);
-            ProjectTypePicker.SelectedIndex = 0;
-            ProjectTypePicker.Visibility = Visibility.Visible;
+            var filters = ProjectTypes.Filters(rows);
+            if (filters.Length > 2)
+            {
+                ProjectTypePicker.ItemsSource = filters;
+                ProjectTypePicker.SelectedIndex = 0;
+                ProjectTypePicker.Visibility = Visibility.Visible;
+            }
         }
         _results = new ResultsViewModel(rows);
         SortButton.Content = Strings.SortDescending;
-        FindingsList.ItemsSource = page.Kind == FindingKind.ProjectOutput ? _results.ProjectRows() : _results.Items;
+        FindingsList.ItemsSource = page.IsDevelopment ? _results.ProjectRows() : _results.Items;
+        GroupByProject.IsChecked = _results.Groups.Length > 0;
+        if (GroupByProject.IsChecked == true) GroupByProject.Visibility = Visibility.Visible;
+        UpdateCount();
+    }
+
+    private void GroupByProject_Click(object sender, RoutedEventArgs e)
+    {
+        if (_results is null) return;
+        FindingsList.ItemsSource = _results.ProjectRows(GroupByProject.IsChecked == true);
         UpdateCount();
     }
 
@@ -657,8 +685,8 @@ public partial class MainWindow : Window
         _searchDelay.Stop();
         if (_results is null) return;
         if (_results.Search(SearchBox.Text, (ProjectTypePicker.SelectedItem as ProjectFilter)?.Type) &&
-            Navigation.SelectedItem is Page { Kind: FindingKind.ProjectOutput })
-            FindingsList.ItemsSource = _results.ProjectRows();
+            Navigation.SelectedItem is Page { IsDevelopment: true })
+            FindingsList.ItemsSource = _results.ProjectRows(GroupByProject.IsChecked == true);
         UpdateCount();
     }
 
@@ -666,10 +694,10 @@ public partial class MainWindow : Window
 
     private void ToggleGroup_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is Button { DataContext: BytecodeGroup group }) ToggleGroup(group);
+        if (sender is Button { DataContext: ProjectGroup group }) ToggleGroup(group);
     }
 
-    private void ToggleGroup(BytecodeGroup group)
+    private void ToggleGroup(ProjectGroup group)
     {
         if (_results is null || !_results.Groups.Contains(group)) return;
         group.Expanded = !group.Expanded;
@@ -682,23 +710,38 @@ public partial class MainWindow : Window
         if (_results is null) return;
         _results.ToggleSort();
         SortButton.Content = _results.Ascending ? Strings.SortAscending : Strings.SortDescending;
-        if (Navigation.SelectedItem is Page { Kind: FindingKind.ProjectOutput })
-            FindingsList.ItemsSource = _results.ProjectRows();
+        if (Navigation.SelectedItem is Page { IsDevelopment: true })
+            FindingsList.ItemsSource = _results.ProjectRows(GroupByProject.IsChecked == true);
         if (FindingsList.Items.Count > 0) FindingsList.ScrollIntoView(FindingsList.Items[0]);
     }
 
     private void UpdateCount()
     {
         if (_view is null) return;
-        var projects = Navigation.SelectedItem is Page { Kind: FindingKind.ProjectOutput };
-        if (projects && _results is not null && _result is not null)
+        var development = Navigation.SelectedItem is Page { IsDevelopment: true };
+        if (development && _results is not null && _result is not null)
             ListHeadline.Text = DiskScanner.FormatBytes(_results.FilteredBytes);
-        var count = projects ? DisplayText.Folders(_view.Count) : DisplayText.Items(_view.Count);
+        var count = development ? DisplayText.Folders(_view.Count) : DisplayText.Items(_view.Count);
         ResultCountText.Text = _result is null ? Strings.NotScanned : string.Format(Strings.ResultCount, count, _result.RootPath);
         ResultCountText.ToolTip = _result?.RootPath;
         EmptyPanel.Visibility = _view.IsEmpty ? Visibility.Visible : Visibility.Collapsed;
         SortButton.IsEnabled = _view.Count > 1;
         UpdateCleanupBar();
+        CleanupHint.Visibility = CleanupBar.Visibility;
+        if (CleanupHint.Visibility == Visibility.Visible)
+        {
+            var bytecodeOnly = Navigation.SelectedValue is PageId.Caches && _view.Cast<Row>().All(row => row.IsBytecode);
+            if (Navigation.SelectedValue is PageId.Caches)
+                CategoryDescription.Text = bytecodeOnly ? Strings.BytecodeDescription : Strings.CacheDescription;
+            CleanupHintText.Text = Navigation.SelectedValue switch
+            {
+                PageId.Dependencies => Strings.DependencyHint,
+                PageId.Builds => Strings.BuildHint,
+                PageId.Environments => Strings.EnvironmentHint,
+                PageId.Caches when bytecodeOnly => Strings.BytecodeHint,
+                _ => Strings.CacheHint
+            };
+        }
         if (!_view.IsEmpty) return;
         var searching = _results?.Query.Length > 0;
         EmptyTitle.Text = searching ? Strings.NoMatches : _result is null ? Strings.StartWithFolder :
@@ -779,7 +822,7 @@ public partial class MainWindow : Window
         else if (e.Key == Key.O && Keyboard.Modifiers == ModifierKeys.Control) BrowseButton_Click(sender, e);
         else if (e.Key == Key.F && Keyboard.Modifiers == ModifierKeys.Control)
         {
-            if (Navigation.SelectedIndex == 0) Navigation.SelectedIndex = 1;
+            if (Navigation.SelectedValue is PageId.Overview) Navigation.SelectedValue = PageId.AllResults;
             SearchBox.Focus();
             SearchBox.SelectAll();
         }
@@ -787,7 +830,7 @@ public partial class MainWindow : Window
         else if (e.Key == Key.Enter && ScanPathBox.IsKeyboardFocused) ScanButton_Click(sender, e);
         else if (e.Key == Key.Enter && FindingsList.IsKeyboardFocusWithin && Keyboard.FocusedElement is not (Button or CheckBox))
         {
-            if (FindingsList.SelectedItem is BytecodeGroup group) ToggleGroup(group);
+            if (FindingsList.SelectedItem is ProjectGroup group) ToggleGroup(group);
             else RevealSelected();
         }
         else return;

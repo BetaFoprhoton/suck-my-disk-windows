@@ -24,7 +24,9 @@ Choose a folder on a local fixed or removable drive. Use **Scan drive** for a vo
 
 The scanner flags files of at least 512 MiB, common build and dependency folders, developer caches, model folders, and possible sequences of 12 or more numbered images. It uses names, paths, and metadata. It doesn’t inspect file contents or Git tracking status.
 
-The Projects view groups `__pycache__` folders by the nearest project marker in the scan. Paths without a marker share an unassigned group. Type filters and search apply to individual folders before grouping. Cleanup uses only checked folders, never the group’s parent path.
+The sidebar groups pages under Space analysis, Development and Local data. Empty categories disappear after a scan. The UI maps findings to `PageId` while the timeline retains the original `FindingKind` keys for historical comparisons.
+
+Dev cache includes package caches, `__pycache__` and `.pytest_cache`. Caches inside `.venv` count towards the virtual environment. Development pages can group folders by the nearest project marker in the scan. Python bytecode folders without a marker share an unassigned group. Type filters and search apply to individual folders before grouping. Cleanup uses only checked folders, never the group’s parent path.
 
 ### Sizes
 
@@ -36,7 +38,7 @@ Snapshots live in `%LOCALAPPDATA%\SuckMyDisk.Windows\space-timeline.json`. A vol
 
 ### Recycle Bin
 
-Only the Projects and Dev cache views offer cleanup. The scanner records eligible dependency, build output and cache directories on local fixed drives. Scan roots, incomplete directories, paths identified only by NuGet environment variables and cancelled scans are excluded. Changing the filter clears hidden selections.
+Only the four Development pages offer cleanup for eligible dependencies, build output, virtual environments and caches on local fixed drives. Scan roots, incomplete directories, paths identified only by NuGet environment variables and cancelled scans are excluded. Changing the filter clears hidden selections.
 
 After confirmation, each folder is rescanned and its identity and metadata checked before the Windows shell moves it with `ITransferSource.RecycleItem`. A concurrent change is still possible. There is no fallback to permanent deletion. Failures are listed by path. A batch with successful moves triggers one refresh and leaves timeline snapshots untouched.
 

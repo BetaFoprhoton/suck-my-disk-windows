@@ -34,12 +34,12 @@ Choose a folder and click **Start scan**, or select a drive and click **Scan dri
 
 | View | What to look for |
 | --- | --- |
-| **Projects** | Filter by type. Expand a Python bytecode group to review individual `__pycache__` folders. |
+| **Development** | Browse dependencies, build output, virtual environments and caches. Expand a project in **Dev cache** to review its `__pycache__` folders. |
 | **Disk map** | Larger tiles mean larger files or folders. Double-click a folder to explore it. |
 | **All results** | Search by name or path. Double-click a result to locate it in File Explorer. |
 | **Timeline** | Compare daily changes in disk usage. By default, only the last successful full scan of each drive is saved each day. |
 
-In **Projects** or **Dev cache**, search by name or path, check the folders you want to remove, then click **Clean up selected**. Review the paths before confirming. Files in the Recycle Bin still use disk space.
+Under **Development**, search by name or path, check the folders you want to remove, then click **Clean up selected**. Review the paths before confirming. Files in the Recycle Bin still use disk space.
 
 ---
 

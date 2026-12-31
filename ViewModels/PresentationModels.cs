@@ -6,10 +6,14 @@ internal sealed record DriveOption(string Root, long Free, long Total)
     public string Details => string.Format(Strings.DriveDetails, Root, DiskScanner.FormatBytes(Free), DiskScanner.FormatBytes(Total));
 }
 
-internal sealed record Page(string Title, string Icon, string Color, string Description,
-    FindingKind? Kind = null, string Size = "", string Caption = "", string? Special = null)
+internal enum PageId { Overview, DiskMap, AllResults, Timeline, Dependencies, Builds, Environments, Caches, Models, Frames, LargeFiles }
+
+internal sealed record Page(PageId Id, string Title, string Icon, string Color, string Description,
+    string Caption = "", string Size = "")
 {
-    public bool IsFirstKind => Kind == FindingKind.ProjectOutput;
+    public bool IsDevelopment => Id is PageId.Dependencies or PageId.Builds or PageId.Environments or PageId.Caches;
+    public bool IsCategory => IsDevelopment || Id is PageId.Models or PageId.Frames or PageId.LargeFiles;
+    public string Section => IsDevelopment ? Strings.Development : IsCategory ? Strings.LocalData : Strings.SpaceAnalysis;
 }
 
 internal sealed class Row(DiskFinding item, Page category, bool canRecycle = false) : System.ComponentModel.INotifyPropertyChanged
@@ -17,12 +21,13 @@ internal sealed class Row(DiskFinding item, Page category, bool canRecycle = fal
     public DiskFinding Item => item;
     public Page Category => category;
     public bool CanRecycle => canRecycle;
-    public ProjectType? ProjectType { get; } = item.Kind == FindingKind.ProjectOutput ? ProjectTypes.For(item.Name) : null;
+    public ProjectType? FolderType { get; } = ProjectTypes.For(item);
+    public bool IsBytecode => FolderType == ProjectType.PythonBytecode;
     public bool IsGroupMember { get; set; }
-    public string Label => IsGroupMember
+    public string Label => IsGroupMember && IsBytecode
         ? System.IO.Path.GetFileName(System.IO.Path.GetDirectoryName(Path)) ?? Name
         : Name;
-    public string ContextLabel => IsGroupMember ? Name : CanRecycle
+    public string ContextLabel => IsGroupMember ? ProjectTypes.Title(FolderType!.Value) : CanRecycle
         ? System.IO.Path.GetFileName(Item.ProjectRoot ?? System.IO.Path.GetDirectoryName(Path)) ?? KindLabel
         : KindLabel;
     public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;

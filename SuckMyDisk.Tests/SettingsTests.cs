@@ -32,7 +32,7 @@ internal static partial class Program
         static void OpenMap(MainWindow main)
         {
             PumpUntil(() => main.Navigation.Items.Count > 2);
-            main.Navigation.SelectedIndex = 2;
+            main.Navigation.SelectedValue = PageId.DiskMap;
             Check(main.DiskView.Visibility == Visibility.Visible, "map navigation");
         }
         var path = Local("window/settings.json");

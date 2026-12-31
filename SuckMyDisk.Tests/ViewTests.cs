@@ -22,11 +22,11 @@ internal static partial class Program
             new("models", @"D:\weights\models", FindingKind.ModelData, 30, default, 1, true, "")
         ];
         var model = new MainViewModel(new(@"D:\", items, 3, 90, 4, 0, false, default));
-        var rows = model.Rows(FindingKind.ProjectOutput);
-        Check(ReferenceEquals(rows, model.Rows(FindingKind.ProjectOutput)) && ReferenceEquals(rows[0], model.Rows(null)[0]),
+        var rows = model.Rows(PageId.Builds);
+        Check(ReferenceEquals(rows, model.Rows(PageId.Builds)) && ReferenceEquals(rows[0], model.Rows(PageId.AllResults)[0]),
             "category index not reused");
         Check(model.Segments.Sum(s => s.Bytes) == 90 && model.Segments.Last().Bytes == 10, "overlap in capacity bar");
-        var results = new ResultsViewModel(model.Rows(null));
+        var results = new ResultsViewModel(model.Rows(PageId.AllResults));
         results.Search("  PROJ ");
         Check(results.Items.Count == 2, "path filter");
         results.ToggleSort();
@@ -153,12 +153,12 @@ internal static partial class Program
             window.Dispatcher.InvokeAsync(() => window.ScanButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)));
             PumpUntil(() => window.RescanButton.Visibility == Visibility.Visible || window.ScanError.Visibility == Visibility.Visible);
             Check(window.RescanButton.Visibility == Visibility.Visible, window.ScanError.Text);
-            Check(window.AccountingNote.Text.Contains(Strings.AccountingNote) && window.Cards.Items.Count == 6, "overview");
+            Check(window.AccountingNote.Text.Contains(Strings.AccountingNote) && window.Cards.Items.Count == 3, "overview");
             Check(window.ScanHeading.Text == string.Format(Strings.ItemsFound, DisplayText.Items(2)), "localized scan summary");
             var model = (MainViewModel)window.DataContext;
-            var project = model.Rows(FindingKind.ProjectOutput).Single();
-            Check(project.KindLabel == projects && project.Item.Note == Strings.ProjectReason, "category and detection reason");
-            window.Navigation.SelectedIndex = 1;
+            var project = model.Rows(PageId.Dependencies).Single();
+            Check(project.KindLabel == Strings.Dependencies && project.Item.Note == Strings.ProjectReason, "category and detection reason");
+            window.Navigation.SelectedValue = PageId.AllResults;
             Check(window.FindingsList.Items.Count == 2, "results page");
             window.FindingsList.SelectedIndex = 0;
             Check(window.SelectedNote.Text == Strings.ModelReason &&
@@ -168,13 +168,13 @@ internal static partial class Program
             Check(window.FindingsList.Items.Count == 2, "refresh before debounce");
             PumpUntil(() => window.FindingsList.Items.Count == 1);
             window.SearchBox.Text = "missing";
-            window.Navigation.SelectedIndex = 4;
+            window.Navigation.SelectedValue = PageId.Dependencies;
             Check(window.SearchBox.Text == "" && window.FindingsList.Items.Count == 1, "stale results");
             Create($"{sample}/node_modules/extra", 12);
             window.Dispatcher.InvokeAsync(() => window.RescanButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)));
             PumpUntil(() => window.DataContext is MainViewModel { Result.Bytes: 112 });
-            Check(window.Navigation.SelectedIndex == 0 && window.SearchBox.Text == "", "rescan state");
-            window.Navigation.SelectedIndex = 2;
+            Check(window.Navigation.SelectedValue is PageId.Overview && window.SearchBox.Text == "", "rescan state");
+            window.Navigation.SelectedValue = PageId.DiskMap;
             Check(window.DiskTiles.HasEntries && window.DiskSummary.Text.Contains(Strings.FolderScanScope), "map binding");
 
             var day = new DateOnly(2026, 6, 30);

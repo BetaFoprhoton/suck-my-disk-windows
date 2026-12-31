@@ -268,7 +268,7 @@
     <value>You selected a typical build or dependency folder. Check the project first. You may not be able to rebuild the contents.</value>
   </data>
   <data name="ProjectReason" xml:space="preserve">
-    <value>This folder name typically indicates build output or dependencies. The scan does not check whether you can rebuild the contents or whether Git tracks them.</value>
+    <value>This folder matches a common development directory name. Check its contents before cleanup. The scan does not check Git tracking status.</value>
   </data>
   <data name="LargeFileReason" xml:space="preserve">
     <value>This file is at least 512 MiB. Size alone cannot tell you whether it is safe to delete. Size and timestamp do not uniquely identify a file.</value>
@@ -297,12 +297,6 @@
   <data name="Projects" xml:space="preserve">
     <value>Projects</value>
   </data>
-  <data name="ProjectsDescription" xml:space="preserve">
-    <value>Filter by type or search by path. Check that you can rebuild the outputs or reinstall the selected dependencies.</value>
-  </data>
-  <data name="ProjectsCaption" xml:space="preserve">
-    <value>Builds and dependencies</value>
-  </data>
   <data name="Frames" xml:space="preserve">
     <value>Frames</value>
   </data>
@@ -316,13 +310,13 @@
     <value>Dev cache</value>
   </data>
   <data name="CacheDescription" xml:space="preserve">
-    <value>Close any tools using these caches. They may need to download packages again.</value>
+    <value>Close any tools using these folders. Package caches may be shared across projects.</value>
   </data>
   <data name="CacheCaption" xml:space="preserve">
-    <value>NuGet, npm and more</value>
+    <value>Python, npm, NuGet</value>
   </data>
   <data name="Models" xml:space="preserve">
-    <value>Models</value>
+    <value>AI models</value>
   </data>
   <data name="ModelsDescription" xml:space="preserve">
     <value>Common Ollama, LM Studio and Hugging Face folders that may contain local model weights.</value>
@@ -817,7 +811,7 @@ Only the last successful scan of each day is kept.</value>
     <value>These folders are read-only. Cleanup requires a recognized directory on a fixed drive and a scan that skipped nothing inside it.</value>
   </data>
   <data name="ProjectTypeFilter" xml:space="preserve">
-    <value>Project folder type</value>
+    <value>Folder type</value>
   </data>
   <data name="AllProjectTypes" xml:space="preserve">
     <value>All types</value>
@@ -849,10 +843,61 @@ Only the last successful scan of each day is kept.</value>
   <data name="UnassignedBytecode" xml:space="preserve">
     <value>No project marker found. Expand to review the paths.</value>
   </data>
-  <data name="BytecodeDescription" xml:space="preserve">
-    <value>Filter by type or search by path. Expand a Python bytecode group to see each __pycache__ folder.</value>
-  </data>
   <data name="RecycleBytecode" xml:space="preserve">
     <value>Only the listed __pycache__ folders and their contents will move to the Recycle Bin. Python can recreate bytecode when it runs.</value>
+  </data>
+  <data name="SpaceAnalysis" xml:space="preserve">
+    <value>Space analysis</value>
+  </data>
+  <data name="Development" xml:space="preserve">
+    <value>Development</value>
+  </data>
+  <data name="LocalData" xml:space="preserve">
+    <value>Local data</value>
+  </data>
+  <data name="Dependencies" xml:space="preserve">
+    <value>Dependencies</value>
+  </data>
+  <data name="DependenciesDescription" xml:space="preserve">
+    <value>These node_modules folders contain installed packages. Check that you can reinstall them before cleanup.</value>
+  </data>
+  <data name="BuildsDescription" xml:space="preserve">
+    <value>Check for edited files and published builds before removing these folders.</value>
+  </data>
+  <data name="BuildsCaption" xml:space="preserve">
+    <value>Builds and coverage</value>
+  </data>
+  <data name="Environments" xml:space="preserve">
+    <value>Virtual envs</value>
+  </data>
+  <data name="EnvironmentsDescription" xml:space="preserve">
+    <value>Each .venv contains a Python environment. Check that you can recreate it and reinstall its packages.</value>
+  </data>
+  <data name="RecycleEnvironment" xml:space="preserve">
+    <value>This moves the entire virtual environment, including installed packages and local changes. Close processes using it first.</value>
+  </data>
+  <data name="GroupByProject" xml:space="preserve">
+    <value>Group by project</value>
+  </data>
+  <data name="ToolCache" xml:space="preserve">
+    <value>Package caches</value>
+  </data>
+  <data name="DependencyHint" xml:space="preserve">
+    <value>Reinstall packages</value>
+  </data>
+  <data name="BuildHint" xml:space="preserve">
+    <value>Check contents</value>
+  </data>
+  <data name="EnvironmentHint" xml:space="preserve">
+    <value>Recreate environment</value>
+  </data>
+  <data name="CacheHint" xml:space="preserve">
+    <value>May need downloads</value>
+  </data>
+  <data name="BytecodeHint" xml:space="preserve">
+    <value>Regenerates on use</value>
+  </data>
+  <data name="BytecodeDescription" xml:space="preserve">
+    <value>Python recreates bytecode when it runs. Check each __pycache__ folder for files you want to keep.</value>
   </data>
 </root>

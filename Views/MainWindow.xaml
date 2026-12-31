@@ -53,7 +53,7 @@
             </Setter>
         </Style>
         <DataTemplate x:Key="SidebarEntry">
-            <Grid Height="36" Margin="12,0">
+            <Grid Height="34" Margin="10,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="28"/><ColumnDefinition/><ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
@@ -69,18 +69,18 @@
                         </Style>
                     </Path.Style>
                 </Path>
-                <TextBlock Grid.Column="1" Text="{Binding Title}" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="1" Text="{Binding Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}"/>
                 <TextBlock Grid.Column="2" Text="{Binding Size}" VerticalAlignment="Center" FontSize="12" Opacity="0.8"/>
             </Grid>
         </DataTemplate>
         <DataTemplate x:Key="CategoryCard">
-            <Button Click="Category_Click" Background="{StaticResource Paper}" Margin="6" Padding="17,14"
+            <Button Click="Category_Click" Background="{StaticResource Paper}" Margin="6" Padding="14,14"
                     HorizontalContentAlignment="Stretch" AutomationProperties.Name="{Binding Title}">
                 <StackPanel>
                     <DockPanel>
                         <Path Data="{Binding Icon}" Stroke="{Binding Color}" Style="{StaticResource Icon}" Margin="0,0,10,0"/>
                         <Path DockPanel.Dock="Right" Data="M2,1 L7,6 L2,11" Stroke="#8A919C" Width="8" Height="12" Style="{StaticResource Icon}"/>
-                        <TextBlock FontWeight="SemiBold" Text="{Binding Title}"/>
+                        <TextBlock FontWeight="SemiBold" Text="{Binding Title}" TextTrimming="CharacterEllipsis"/>
                     </DockPanel>
                     <TextBlock Text="{Binding Size}" FontWeight="SemiBold" FontSize="26" Margin="0,6,0,0">
                         <TextBlock.Style>
@@ -97,7 +97,7 @@
         </DataTemplate>
     </Window.Resources>
     <Grid>
-        <Grid.ColumnDefinitions><ColumnDefinition Width="222"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="242"/><ColumnDefinition/></Grid.ColumnDefinitions>
         <Border x:Name="Sidebar" Background="#F9F9FB" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
             <DockPanel Margin="12,0">
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="10,20,0,18">
@@ -121,17 +121,24 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel>
                         <ListBox x:Name="Navigation" ItemsSource="{Binding Pages}" AutomationProperties.Name="{x:Static local:Strings.Navigation}" Cursor="Hand" ItemTemplate="{StaticResource SidebarEntry}"
-                                 SelectionChanged="Navigation_SelectionChanged" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                                 SelectedValuePath="Id" SelectionChanged="Navigation_SelectionChanged" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                            <ListBox.GroupStyle>
+                                <GroupStyle>
+                                    <GroupStyle.HeaderTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Name}" Margin="10,11,0,4" Style="{StaticResource Caption}"
+                                                       FontWeight="SemiBold" FontSize="12"/>
+                                        </DataTemplate>
+                                    </GroupStyle.HeaderTemplate>
+                                </GroupStyle>
+                            </ListBox.GroupStyle>
                             <ListBox.ItemContainerStyle>
                                 <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
                                     <Setter Property="AutomationProperties.Name" Value="{Binding Title}"/>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsFirstKind}" Value="True"><Setter Property="Margin" Value="0,14,0,0"/></DataTrigger>
-                                    </Style.Triggers>
                                 </Style>
                             </ListBox.ItemContainerStyle>
                         </ListBox>
-                        <TextBlock Text="{x:Static local:Strings.LocalDrives}" Style="{StaticResource Caption}" Margin="12,25,0,6"/>
+                        <TextBlock Text="{x:Static local:Strings.LocalDrives}" Style="{StaticResource Caption}" Margin="10,14,0,5"/>
                         <ItemsControl x:Name="DriveList">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
@@ -155,7 +162,7 @@
                 </ScrollViewer>
             </DockPanel>
         </Border>
-        <Grid x:Name="Workspace" Grid.Column="1">
+        <Grid x:Name="Workspace" Grid.Column="1" SizeChanged="Workspace_SizeChanged">
             <Grid.RowDefinitions><RowDefinition Height="62"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
             <DockPanel Margin="24,0,22,0">
                 <StackPanel x:Name="VolumeTools" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
@@ -240,7 +247,7 @@
                         </StackPanel>
                     </Border>
                     <ItemsControl x:Name="Cards" ItemsSource="{Binding Cards}" Margin="-6,0" ItemTemplate="{StaticResource CategoryCard}">
-                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3" SizeChanged="CardGrid_SizeChanged"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                     </ItemsControl>
                     <TextBlock x:Name="AccountingNote" Margin="0,12,0,0" TextWrapping="Wrap" Style="{StaticResource Caption}"/>
                 </StackPanel>
@@ -292,8 +299,21 @@
                                   AutomationProperties.Name="{x:Static local:Strings.ProjectTypeFilter}"/>
                         <TextBlock x:Name="ListHeadline" FontSize="36" FontWeight="SemiBold"/>
                     </DockPanel>
-                    <TextBlock x:Name="CategoryDescription" Foreground="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,5,0,0"/>
-                    <TextBlock x:Name="ResultCountText" Margin="0,7,0,0" Style="{StaticResource Caption}"/>
+                    <DockPanel Margin="0,5,0,0">
+                        <Border x:Name="CleanupHint" Background="#FFF3DE" CornerRadius="5" Padding="7,2"
+                                Margin="0,0,8,0" VerticalAlignment="Top" Visibility="Collapsed">
+                            <TextBlock x:Name="CleanupHintText" FontSize="12" Foreground="#85480E" FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock x:Name="CategoryDescription" Foreground="{StaticResource Secondary}"
+                                   VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,7,0,0">
+                        <CheckBox x:Name="GroupByProject" DockPanel.Dock="Right" Visibility="Collapsed" Margin="10,0,0,0"
+                                  Style="{StaticResource CleanupCheck}" Content="{x:Static local:Strings.GroupByProject}"
+                                  Click="GroupByProject_Click"/>
+                        <TextBlock x:Name="ResultCountText" Style="{StaticResource Caption}" VerticalAlignment="Center"
+                                   TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
                     <DockPanel x:Name="CleanupBar" Margin="0,12,0,0" Visibility="Collapsed">
                         <Button x:Name="RecycleButton" DockPanel.Dock="Right" Content="{x:Static local:Strings.RecycleSelection}"
                                 Background="#FFF0EE" Foreground="#B13125" FontWeight="SemiBold" IsEnabled="False"
@@ -314,7 +334,7 @@
                         </Style>
                     </ListBox.ItemContainerStyle>
                     <ListBox.Resources>
-                        <DataTemplate DataType="{x:Type local:BytecodeGroup}">
+                        <DataTemplate DataType="{x:Type local:ProjectGroup}">
                             <Border BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="9,3">
                                 <DockPanel>
                                     <CheckBox Style="{StaticResource CleanupCheck}" AutomationProperties.Name="{Binding PathLabel}"

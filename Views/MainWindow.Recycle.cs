@@ -18,7 +18,7 @@ public partial class MainWindow
 
     private void UpdateCleanupBar()
     {
-        if (Navigation.SelectedItem is not Page { Kind: FindingKind.ProjectOutput or FindingKind.DeveloperCache }) return;
+        if (Navigation.SelectedItem is not Page { IsDevelopment: true }) return;
         var eligible = 0;
         var count = 0;
         long bytes = 0;
@@ -61,9 +61,14 @@ public partial class MainWindow
         RecycleTitle.Text = Strings.RecycleTitle;
         RecyclePath.Text = string.Join(Environment.NewLine, items.Select(item => $"{item.SizeLabel}  ·  {item.Path}"));
         RecycleDetails.Text = CleanupSummary.Text;
-        RecycleWarning.Text = items[0].Kind == FindingKind.DeveloperCache ? Strings.RecycleCache :
-            items.All(item => ProjectTypes.For(item.Name) == ProjectType.PythonBytecode)
-                ? Strings.RecycleBytecode : Strings.RecycleProject;
+        RecycleWarning.Text = Navigation.SelectedValue switch
+        {
+            PageId.Caches when items.All(item => ProjectTypes.For(item) == ProjectType.PythonBytecode)
+                => Strings.RecycleBytecode,
+            PageId.Caches => Strings.RecycleCache,
+            PageId.Environments => Strings.RecycleEnvironment,
+            _ => Strings.RecycleProject
+        };
         RecycleRefresh.Visibility = Visibility.Visible;
         RecycleScroll.ScrollToTop();
         RecycleMessage.Visibility = Visibility.Collapsed;
@@ -163,7 +168,8 @@ public partial class MainWindow
 
     private async Task RefreshAfterCleanup(ScanResult scan, object sender, RoutedEventArgs e, int moved)
     {
-        var page = Navigation.SelectedIndex;
+        var page = (PageId)Navigation.SelectedValue;
+        var grouped = GroupByProject.IsChecked == true;
         var search = SearchBox.Text;
         var ascending = _results?.Ascending == true;
         var projectType = _results?.Type;
@@ -174,7 +180,18 @@ public partial class MainWindow
             return;
         }
 
-        Navigation.SelectedIndex = page;
+        // The last folder in this category may have been removed.
+        if (!_model.Pages.Any(candidate => candidate.Id == page))
+        {
+            SetStatus(string.Format(Strings.RecycleDone, DisplayText.Folders(moved)), true);
+            return;
+        }
+        Navigation.SelectedValue = page;
+        if (!grouped && GroupByProject.IsChecked == true)
+        {
+            GroupByProject.IsChecked = false;
+            GroupByProject_Click(sender, e);
+        }
         if (projectType is not null && ProjectTypePicker.Items.Cast<ProjectFilter>()
             .FirstOrDefault(option => option.Type == projectType) is { } filter)
             ProjectTypePicker.SelectedItem = filter;

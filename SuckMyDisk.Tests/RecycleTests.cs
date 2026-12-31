@@ -92,11 +92,11 @@ internal static partial class Program
             window.ScanPathBox.Text = sample;
             window.Dispatcher.InvokeAsync(() => Click(window.ScanButton));
             PumpUntil(() => window.RescanButton.Visibility == Visibility.Visible);
-            window.Navigation.SelectedIndex = 1;
+            window.Navigation.SelectedValue = PageId.AllResults;
             window.FindingsList.SelectedIndex = 0;
             Check(window.CleanupBar.Visibility == Visibility.Collapsed &&
                 window.FindingsList.Items.Cast<Row>().All(row => !row.CanRecycle), "all results must be read-only");
-            window.Navigation.SelectedIndex = 6;
+            window.Navigation.SelectedValue = PageId.Caches;
             Check(window.CleanupBar.Visibility == Visibility.Visible && !window.RecycleButton.IsEnabled, "cache defaults");
             var root = (FrameworkElement)window.Content;
             var size = new Size(window.MinWidth, window.MinHeight);
@@ -111,7 +111,7 @@ internal static partial class Program
             Check(window.RecyclePath.Text.Contains("npm-cache") && window.RecycleWarning.Text == Strings.RecycleCache,
                 "cache confirmation");
             Click(window.RecycleCancel);
-            window.Navigation.SelectedIndex = 4;
+            window.Navigation.SelectedValue = PageId.Dependencies;
             window.FindingsList.SelectedIndex = 0;
             Check(!window.RecycleButton.IsEnabled, "viewing details selected a cleanup target");
             ChooseAll();
@@ -139,9 +139,10 @@ internal static partial class Program
             Click(window.RecycleButton);
             window.Dispatcher.InvokeAsync(() => Click(window.RecycleConfirm));
             PumpUntil(() => calls == 3 && window.DataContext is MainViewModel { Result.Bytes: 28 });
-            Check(window.Navigation.SelectedIndex == 4 && window.FindingsList.Items.Count == 0 &&
-                window.SearchBox.Text == "second" && Equals(window.SortButton.Content, Strings.SortAscending), "refresh");
-            window.Navigation.SelectedIndex = 2;
+            Check(window.Navigation.SelectedValue is PageId.Overview && window.FindingsList.Items.Count == 0 &&
+                !window.Navigation.Items.Cast<SuckMyDisk.Windows.Page>().Any(page => page.Id == PageId.Dependencies) &&
+                window.CleanupBar.Visibility == Visibility.Collapsed, "empty category after refresh");
+            window.Navigation.SelectedValue = PageId.DiskMap;
             Click(window.DiskMode);
             Check(window.CleanupBar.Visibility == Visibility.Collapsed &&
                 window.DiskList.Items.Cast<MapRow>().Any(row => row.Name == "keep"), "read-only map");

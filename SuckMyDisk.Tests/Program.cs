@@ -9,7 +9,7 @@ internal static partial class Program
     [STAThread]
     private static int Main()
     {
-        Action[] cases = [ScanAndRescan, MapBudget, HardLinks, SparseFile, SmallSparseFile, CompressedFile, UnknownAllocation, Classification, ProjectGrouping, CancellationAndScope,
+        Action[] cases = [ScanAndRescan, MapBudget, HardLinks, SparseFile, SmallSparseFile, CompressedFile, UnknownAllocation, Classification, SidebarCategories, ProjectGrouping, CancellationAndScope,
             SkipReasons, VolumeIdentification, History, DuplicateHistory, Results, Treemap, TranslationCoverage, RegionalFormatting, SettingsPersistence, RecycleChecks, WindowIntegration];
         var failures = 0;
         foreach (var test in cases)
