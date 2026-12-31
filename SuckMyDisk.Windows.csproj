@@ -24,7 +24,8 @@
                       StronglyTypedManifestPrefix="$(RootNamespace).Resources.Localization"
                       PublicClass="true" />
     <Resource Include="Disk.ico" />
-    <None Update="LICENSE;NOTICE.md;README.md" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <None Update="LICENSE;NOTICE.md;README.md;README.zh-Hans.md;docs/development*.md;docs/images/*.png"
+          CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
   </ItemGroup>
 
   <!-- WPF compiles a temporary assembly before the normal resource pass. -->

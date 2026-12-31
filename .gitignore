@@ -6,3 +6,5 @@ obj/
 *.suo
 *_wpftmp.csproj
 /local_conclusion.md
+docs/images/overview.en.png
+docs/images/overview.zh-Hans.png
